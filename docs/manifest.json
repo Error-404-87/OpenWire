@@ -1,13 +1,13 @@
 {
-  "name": "OpenWire News Reader",
-  "short_name": "OpenWire Reader",
-  "description": "Fast news aggregator with smart paywall routing and archive scanning",
+  "name": "The Dispatches",
+  "short_name": "Dispatches",
+  "description": "A cinematic news reader for U.S., Vermont, film, culture and technology.",
   "id": "/OpenWire/openwire-reader",
   "start_url": "/OpenWire/",
   "scope": "/OpenWire/",
   "display": "fullscreen",
-  "background_color": "#121413",
-  "theme_color": "#10b981",
+  "background_color": "#0a111c",
+  "theme_color": "#0a111c",
   "orientation": "portrait-primary",
   "share_target": {
     "action": "/OpenWire/",

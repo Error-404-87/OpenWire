@@ -1749,7 +1749,7 @@ async function loadHeadlines(topicId = state.currentTopic, options = {}) {
   const topicLabel = topicDef?.label || (topicId === 'TOP' ? 'Top Stories' : topicId);
   if (elements.editorialHeading) elements.editorialHeading.textContent = topicLabel.toUpperCase();
   if (typeof document !== 'undefined') {
-    document.title = `${topicLabel} | OpenWire News`;
+    document.title = `${topicLabel} | The Dispatches`;
   }
 
   // Sync topics bar active pill

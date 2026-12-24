@@ -45,8 +45,8 @@ test('getAllTopics returns all default topics when storage is empty', () => {
   const all = getAllTopics();
   assert.equal(all.length, DEFAULT_TOPICS.length);
   assert.equal(all[0].id, 'TOP');
-  assert.deepEqual(all.slice(3, 6).map((t) => t.id), ['CANADA', 'BC', 'VANCOUVER']);
-  assert.ok(all.every((t) => t.isVisible === true));
+  assert.deepEqual(getVisibleTopics().slice(0, 6).map((t) => t.id), ['TOP', 'US', 'ADDISON', 'VERMONT', 'WORLD', 'HORROR']);
+  assert.ok(['CANADA', 'BC', 'VANCOUVER', 'SPORTS'].every(id => !all.find(t => t.id === id).isVisible));
 });
 
 test('addCustomTopic creates and persists a new topic', () => {

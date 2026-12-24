@@ -4,44 +4,44 @@
   <base href="/OpenWire/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10b981">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#d4a66f">
+  <meta name="color-scheme" content="dark">
 
   <!-- Primary SEO Meta Tags -->
-  <title>OpenWire | Fast, Frictionless News Aggregator</title>
-  <meta name="title" content="OpenWire | Fast, Frictionless News Aggregator">
+  <title>The Dispatches | News, culture & technology</title>
+  <meta name="title" content="The Dispatches | News, culture & technology">
   <meta name="description" content="Lightning-fast, uncluttered news aggregator with intelligent paywall routing, archive fallbacks, and real-time RSS feeds. Read news without barriers.">
   <meta name="keywords" content="OpenWire, news aggregator, RSS reader, top headlines, breaking news, uncluttered news, paywall bypass, archive reader, PWA, static news app">
-  <meta name="author" content="OpenWire">
+  <meta name="author" content="The Dispatches">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="application-name" content="OpenWire Reader">
+  <meta name="application-name" content="The Dispatches">
   <meta name="format-detection" content="telephone=no">
   <link rel="canonical" href="./">
 
   <!-- Open Graph / Facebook / LinkedIn / Discord -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OpenWire">
-  <meta property="og:title" content="OpenWire | Fast, Frictionless News Aggregator">
+  <meta property="og:site_name" content="The Dispatches">
+  <meta property="og:title" content="The Dispatches | News, culture & technology">
   <meta property="og:description" content="Lightning-fast, uncluttered news aggregator with intelligent paywall routing, archive fallbacks, and real-time RSS feeds.">
   <meta property="og:image" content="/OpenWire/icons/icon-512.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="OpenWire News Aggregator Emblem">
+  <meta property="og:image:alt" content="The Dispatches emblem">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="OpenWire | Fast, Frictionless News Aggregator">
+  <meta name="twitter:title" content="The Dispatches | News, culture & technology">
   <meta name="twitter:description" content="Lightning-fast, uncluttered news aggregator with intelligent paywall routing, archive fallbacks, and real-time RSS feeds.">
   <meta name="twitter:image" content="/OpenWire/icons/icon-512.png">
-  <meta name="twitter:image:alt" content="OpenWire News Aggregator Emblem">
+  <meta name="twitter:image:alt" content="The Dispatches emblem">
 
   <!-- iOS PWA & Mobile Web Capabilities -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="OpenWire Reader">
+  <meta name="apple-mobile-web-app-title" content="The Dispatches">
 
   <!-- Favicon & App Icons (Android Chrome, iOS Safari, Desktop) -->
   <link rel="manifest" href="/OpenWire/manifest.json">
@@ -59,17 +59,17 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://openwire.news/#website",
-        "url": "https://openwire.news/",
-        "name": "OpenWire",
+        "@id": "https://liskobrian.github.io/OpenWire/#website",
+        "url": "https://liskobrian.github.io/OpenWire/",
+        "name": "The Dispatches",
         "headline": "Fast, Frictionless News Aggregator",
         "description": "Lightning-fast, clean news aggregator with smart paywall routing and archive scanning.",
         "inLanguage": "en-US"
       },
       {
         "@type": "WebApplication",
-        "@id": "https://openwire.news/#app",
-        "name": "OpenWire News",
+        "@id": "https://liskobrian.github.io/OpenWire/#app",
+        "name": "The Dispatches",
         "applicationCategory": "NewsApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
@@ -93,10 +93,10 @@
   <header class="app-header">
     <div class="header-container">
       <div class="brand-section">
-        <div class="brand-logo" aria-label="OpenWire logo">
+        <div class="brand-logo" aria-label="The Dispatches logo">
           <img class="brand-logo-icon" src="./icons/icon.svg" width="32" height="32" alt="" aria-hidden="true">
         </div>
-        <h1 class="brand-title">OpenWire</h1>
+        <h1 class="brand-title">The Dispatches</h1>
       </div>
 
       <!-- Hamburger Menu Navigation -->
@@ -196,18 +196,17 @@
   <main class="feed-container">
     <!-- Topics Bar Navigation (Flipboard style) -->
     <nav class="topics-bar" id="topicsBar" aria-label="News Topics">
-      <button class="topic-pill active" data-topic="TOP">TOP STORIES</button>
-      <button class="topic-pill" data-topic="LATEST">LATEST</button>
-      <button class="topic-pill" data-topic="AI">AI</button>
-      <button class="topic-pill" data-topic="CANADA">CANADA</button>
-      <button class="topic-pill" data-topic="BC">LOCAL: BC</button>
-      <button class="topic-pill" data-topic="VANCOUVER">LOCAL: VANCOUVER</button>
-      <button class="topic-pill" data-topic="BUSINESS">BUSINESS</button>
-      <button class="topic-pill" data-topic="TECHNOLOGY">TECH</button>
-      <button class="topic-pill" data-topic="WORLD">WORLD</button>
-      <button class="topic-pill" data-topic="SCIENCE">SCIENCE</button>
-      <button class="topic-pill" data-topic="ENTERTAINMENT">ENTERTAINMENT</button>
-      <button class="topic-pill" data-topic="SPORTS">SPORTS</button>
+      <button class="topic-pill active" data-topic="TOP">Top Stories</button>
+      <button class="topic-pill" data-topic="US">U.S.</button>
+      <button class="topic-pill" data-topic="ADDISON">Addison County</button>
+      <button class="topic-pill" data-topic="VERMONT">Vermont</button>
+      <button class="topic-pill" data-topic="WORLD">World</button>
+      <button class="topic-pill" data-topic="HORROR">Horror</button>
+      <button class="topic-pill" data-topic="ENTERTAINMENT">Film & TV</button>
+      <button class="topic-pill" data-topic="TECHNOLOGY">Technology</button>
+      <button class="topic-pill" data-topic="HISTORY">History & Curiosities</button>
+      <button class="topic-pill" data-topic="SCIENCE">Science</button>
+      <button class="topic-pill" data-topic="LATEST">Latest</button>
     </nav>
 
     <!-- Editorial Section Header (Flipboard magazine style) -->

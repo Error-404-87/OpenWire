@@ -530,7 +530,7 @@ test('refreshing a newly selected pending topic never shows the previous topic o
 
 test('browser reload requests live RSS after restoring topic and sort; a normal opening uses snapshots', () => {
   for (const navigation of ['reload', 'navigate']) {
-    const app = createApp({ storage: createStorage({ news_current_topic: 'BUSINESS', news_sort_order: 'newest' }) });
+    const app = createApp({ storage: createStorage({ news_current_topic: 'US', news_sort_order: 'newest' }) });
     const calls = [];
     app.window.location.hash = '';
     app.window.performance = { getEntriesByType: () => [{ type: navigation }] };
@@ -538,13 +538,13 @@ test('browser reload requests live RSS after restoring topic and sort; a normal 
     app.context.updateLocalMenuLabels = () => {};
     app.context.setupEventListeners = () => {};
     app.context.renderTopicsBar = () => {
-      assert.equal(vm.runInContext('state.currentTopic', app.context), 'BUSINESS');
+      assert.equal(vm.runInContext('state.currentTopic', app.context), 'US');
     };
     app.context.loadHeadlines = async (topic, options = {}) => {
       calls.push({ topic, forceLive: !!options.forceLive });
     };
     app.document.dispatch('DOMContentLoaded');
-    assert.deepEqual(calls, [{ topic: 'BUSINESS', forceLive: navigation === 'reload' }]);
+    assert.deepEqual(calls, [{ topic: 'US', forceLive: navigation === 'reload' }]);
     assert.equal(vm.runInContext('state.sortOrder', app.context), 'newest');
   }
 });
@@ -596,11 +596,11 @@ test('hiding the active topic loads a visible replacement and ignores its pendin
   await app.context.renderTopicsBar();
   finishTop([{ title: 'Stale top news' }]);
   await pending;
-  assert.deepEqual(rendered, [['LATEST']]);
-  assert.equal(vm.runInContext('state.currentTopic', app.context), 'LATEST');
-  assert.equal(vm.runInContext('state.displayedTopic', app.context), 'LATEST');
-  assert.equal(app.get('editorialHeading').textContent, 'LATEST');
-  assert.equal(app.window.location.hash, '#latest');
+  assert.deepEqual(rendered, [['US']]);
+  assert.equal(vm.runInContext('state.currentTopic', app.context), 'US');
+  assert.equal(vm.runInContext('state.displayedTopic', app.context), 'US');
+  assert.equal(app.get('editorialHeading').textContent, 'U.S.');
+  assert.equal(app.window.location.hash, '#us');
 });
 
 test('deleting the active custom topic loads the replacement feed with matching heading and URL', async () => {
@@ -629,12 +629,12 @@ test('topic clicks support Back and Forward; refreshing and invalid hashes add n
     app.get('topicsBar').dispatch('click', { target: { closest: () => pill } });
     await new Promise(setImmediate);
   };
-  await clickTopic('BUSINESS');
+  await clickTopic('US');
   await clickTopic('WORLD');
   assert.equal(app.window.history.entries.length, 3);
   app.window.history.back();
   await new Promise(setImmediate);
-  assert.equal(vm.runInContext('state.displayedTopic', app.context), 'BUSINESS');
+  assert.equal(vm.runInContext('state.displayedTopic', app.context), 'US');
   app.window.history.forward();
   await new Promise(setImmediate);
   assert.equal(vm.runInContext('state.displayedTopic', app.context), 'WORLD');

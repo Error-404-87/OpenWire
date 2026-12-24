@@ -18,7 +18,7 @@ test('wrong-shaped saved settings do not break default topics or publishers', ()
   save('news_user_topic_order', { TOP: 1 });
   save('news_user_local_edition', { city: 123, region: ['BC'] });
   assert.equal(getAllTopics().length, DEFAULT_TOPICS.length);
-  assert.equal(getVisibleTopics().length, DEFAULT_TOPICS.length);
+  assert.deepEqual(getVisibleTopics().map(t => t.id), ['TOP', 'US', 'ADDISON', 'VERMONT', 'WORLD', 'HORROR', 'ENTERTAINMENT', 'TECHNOLOGY', 'HISTORY', 'SCIENCE', 'LATEST']);
   assert.deepEqual(getLocalEdition(), DEFAULT_LOCAL_EDITION);
   assert.equal(getAllSources().length, new Set(DEFAULT_FEEDS.map(feed => feed.url.toLowerCase())).size);
   assert.ok(getFeedsForTopic('TOP').length > 0);

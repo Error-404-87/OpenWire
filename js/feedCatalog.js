@@ -10,7 +10,7 @@ export const FEED_CATALOG = [
       "LATEST"
     ],
     "maxArticles": 10,
-    "enabled": true,
+    "enabled": false,
     "category": "News",
     "kind": "publisher"
   },
@@ -24,7 +24,7 @@ export const FEED_CATALOG = [
       "LATEST"
     ],
     "maxArticles": 8,
-    "enabled": true,
+    "enabled": false,
     "category": "News",
     "kind": "publisher"
   },
@@ -35,7 +35,8 @@ export const FEED_CATALOG = [
     "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
     "topics": [
       "TOP",
-      "LATEST"
+      "LATEST",
+      "US"
     ],
     "maxArticles": 10,
     "enabled": true,
@@ -78,7 +79,8 @@ export const FEED_CATALOG = [
     "url": "http://feeds.foxnews.com/foxnews/latest",
     "topics": [
       "TOP",
-      "LATEST"
+      "LATEST",
+      "US"
     ],
     "maxArticles": 8,
     "enabled": true,
@@ -91,7 +93,8 @@ export const FEED_CATALOG = [
     "domain": "politico.com",
     "url": "https://rss.politico.com/playbook.xml",
     "topics": [
-      "TOP"
+      "TOP",
+      "US"
     ],
     "maxArticles": 7,
     "enabled": true,
@@ -105,7 +108,8 @@ export const FEED_CATALOG = [
     "url": "https://abcnews.go.com/abcnews/topstories",
     "topics": [
       "TOP",
-      "LATEST"
+      "LATEST",
+      "US"
     ],
     "maxArticles": 8,
     "enabled": true,
@@ -595,7 +599,8 @@ export const FEED_CATALOG = [
     "topics": [
       "TOP",
       "LATEST",
-      "WORLD"
+      "WORLD",
+      "US"
     ],
     "maxArticles": 8,
     "enabled": true
@@ -969,5 +974,415 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 7,
     "enabled": true
+  },
+  {
+    "id": "dispatch_addison",
+    "name": "Addison Independent",
+    "domain": "addisonindependent.com",
+    "url": "https://news.google.com/rss/search?q=site%3Aaddisonindependent.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "ADDISON",
+      "VERMONT"
+    ],
+    "maxArticles": 10,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_vtdigger",
+    "name": "VTDigger",
+    "domain": "vtdigger.org",
+    "url": "https://vtdigger.org/feed/",
+    "topics": [
+      "VERMONT"
+    ],
+    "maxArticles": 10,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_vtpublic",
+    "name": "Vermont Public",
+    "domain": "vermontpublic.org",
+    "url": "https://news.google.com/rss/search?q=site%3Avermontpublic.org&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "VERMONT"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_sevendays",
+    "name": "Seven Days",
+    "domain": "sevendaysvt.com",
+    "url": "https://www.sevendaysvt.com/vermont/Rss.xml",
+    "topics": [
+      "VERMONT"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_wcax",
+    "name": "WCAX",
+    "domain": "wcax.com",
+    "url": "https://www.wcax.com/arc/outboundfeeds/rss/?outputType=xml",
+    "topics": [
+      "VERMONT"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_nbc5",
+    "name": "NBC5 Vermont",
+    "domain": "mynbc5.com",
+    "url": "https://www.mynbc5.com/topstories-rss",
+    "topics": [
+      "VERMONT"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_bfp",
+    "name": "Burlington Free Press",
+    "domain": "burlingtonfreepress.com",
+    "url": "https://news.google.com/rss/search?q=site%3Aburlingtonfreepress.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "VERMONT"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_middlebury",
+    "name": "Middlebury Campus",
+    "domain": "middleburycampus.com",
+    "url": "https://news.google.com/rss/search?q=site%3Amiddleburycampus.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "ADDISON"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Vermont",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_fangoria",
+    "name": "Fangoria",
+    "domain": "fangoria.com",
+    "url": "https://www.fangoria.com/feed/",
+    "topics": [
+      "HORROR"
+    ],
+    "maxArticles": 9,
+    "enabled": true,
+    "category": "Horror",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_ruemorgue",
+    "name": "Rue Morgue",
+    "domain": "rue-morgue.com",
+    "url": "https://rue-morgue.com/feed/",
+    "topics": [
+      "HORROR"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Horror",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_bloody",
+    "name": "Bloody Disgusting",
+    "domain": "bloody-disgusting.com",
+    "url": "https://news.google.com/rss/search?q=site%3Abloody-disgusting.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "HORROR"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Horror",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_dread",
+    "name": "Dread Central",
+    "domain": "dreadcentral.com",
+    "url": "https://news.google.com/rss/search?q=site%3Adreadcentral.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "HORROR"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Horror",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_shudder",
+    "name": "Shudder",
+    "domain": "shudder.com",
+    "url": "https://news.google.com/rss/search?q=site%3Ashudder.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "HORROR"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Horror",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_androidauthority",
+    "name": "Android Authority",
+    "domain": "androidauthority.com",
+    "url": "https://www.androidauthority.com/feed/",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_selfhst",
+    "name": "selfh.st",
+    "domain": "selfh.st",
+    "url": "https://selfh.st/rss/",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_hackaday",
+    "name": "Hackaday",
+    "domain": "hackaday.com",
+    "url": "https://hackaday.com/blog/feed/",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_androidpolice",
+    "name": "Android Police",
+    "domain": "androidpolice.com",
+    "url": "https://news.google.com/rss/search?q=site%3Aandroidpolice.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_sammyfans",
+    "name": "SammyFans",
+    "domain": "sammyfans.com",
+    "url": "https://news.google.com/rss/search?q=site%3Asammyfans.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_xda",
+    "name": "XDA Developers",
+    "domain": "xda-developers.com",
+    "url": "https://news.google.com/rss/search?q=site%3Axda-developers.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_github",
+    "name": "GitHub Blog",
+    "domain": "github.blog",
+    "url": "https://news.google.com/rss/search?q=site%3Agithub.blog&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_collider",
+    "name": "Collider",
+    "domain": "collider.com",
+    "url": "https://news.google.com/rss/search?q=site%3Acollider.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "ENTERTAINMENT"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Entertainment",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_polygon",
+    "name": "Polygon",
+    "domain": "polygon.com",
+    "url": "https://news.google.com/rss/search?q=site%3Apolygon.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "ENTERTAINMENT",
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Entertainment",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_tvinsider",
+    "name": "TV Insider",
+    "domain": "tvinsider.com",
+    "url": "https://news.google.com/rss/search?q=site%3Atvinsider.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "ENTERTAINMENT"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "Entertainment",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_theweek",
+    "name": "The Week",
+    "domain": "theweek.com",
+    "url": "https://news.google.com/rss/search?q=site%3Atheweek.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "US",
+      "WORLD"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "News",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_reuters",
+    "name": "Reuters",
+    "domain": "reuters.com",
+    "url": "https://news.google.com/rss/search?q=site%3Areuters.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "US",
+      "WORLD"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "News",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_ap",
+    "name": "Associated Press",
+    "domain": "apnews.com",
+    "url": "https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "US",
+      "WORLD"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "News",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_usatoday",
+    "name": "USA Today",
+    "domain": "usatoday.com",
+    "url": "https://news.google.com/rss/search?q=site%3Ausatoday.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "US"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "News",
+    "kind": "aggregator"
+  },
+  {
+    "id": "dispatch_nbc",
+    "name": "NBC News",
+    "domain": "nbcnews.com",
+    "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+    "topics": [
+      "US",
+      "TOP"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "News",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_guardian_us",
+    "name": "The Guardian U.S.",
+    "domain": "theguardian.com",
+    "url": "https://www.theguardian.com/us-news/rss",
+    "topics": [
+      "US"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "News",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_mentalfloss",
+    "name": "Mental Floss",
+    "domain": "mentalfloss.com",
+    "url": "https://www.mentalfloss.com/feed",
+    "topics": [
+      "HISTORY",
+      "SCIENCE"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "History",
+    "kind": "publisher"
+  },
+  {
+    "id": "dispatch_smithsonian",
+    "name": "Smithsonian History",
+    "domain": "smithsonianmag.com",
+    "url": "https://www.smithsonianmag.com/rss/history/",
+    "topics": [
+      "HISTORY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "History",
+    "kind": "publisher"
   }
 ];

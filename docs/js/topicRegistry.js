@@ -13,6 +13,7 @@ const STORAGE_KEY_CUSTOM = 'news_user_custom_topics';
 const STORAGE_KEY_HIDDEN = 'news_user_hidden_topics';
 const STORAGE_KEY_ORDER = 'news_user_topic_order';
 const STORAGE_KEY_LOCAL = 'news_user_local_edition';
+const DEFAULT_HIDDEN_TOPICS = ['AI', 'CANADA', 'BC', 'VANCOUVER', 'BUSINESS', 'POLITICS', 'FINANCE', 'LIFESTYLE', 'SPORTS'];
 
 export const DEFAULT_LOCAL_EDITION = {
   city: 'Vancouver',
@@ -21,6 +22,15 @@ export const DEFAULT_LOCAL_EDITION = {
 
 export const DEFAULT_TOPICS = [
   { id: 'TOP', label: 'Top Stories', file: '/OpenWire/data/news_top.json', url: 'https://news.google.com/rss', isVisible: true, isCustom: false },
+  { id: 'US', label: 'U.S.', file: '/OpenWire/data/news_us.json', url: 'https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en', isVisible: true, isCustom: false },
+  { id: 'ADDISON', label: 'Addison County', file: '/OpenWire/data/news_addison.json', url: 'https://news.google.com/rss/search?q=%22Addison+County%22+OR+Middlebury+OR+Vergennes+OR+Bristol+Vermont&hl=en-US&gl=US&ceid=US%3Aen', isVisible: true, isCustom: false },
+  { id: 'VERMONT', label: 'Vermont', file: '/OpenWire/data/news_vermont.json', url: 'https://news.google.com/rss/search?q=Vermont&hl=en-US&gl=US&ceid=US%3Aen', isVisible: true, isCustom: false },
+  { id: 'WORLD', label: 'World', file: '/OpenWire/data/news_world.json', url: 'https://news.google.com/rss/headlines/section/topic/WORLD', isVisible: true, isCustom: false },
+  { id: 'HORROR', label: 'Horror', file: '/OpenWire/data/news_horror.json', url: 'https://news.google.com/rss/search?q=%22horror+movie%22+OR+%22horror+film%22+OR+Shudder+OR+Fangoria&hl=en-US&gl=US&ceid=US%3Aen', isVisible: true, isCustom: false },
+  { id: 'ENTERTAINMENT', label: 'Film & TV', file: '/OpenWire/data/news_entertainment.json', url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT', isVisible: true, isCustom: false },
+  { id: 'TECHNOLOGY', label: 'Technology', file: '/OpenWire/data/news_technology.json', url: 'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY', isVisible: true, isCustom: false },
+  { id: 'HISTORY', label: 'History & Curiosities', file: '/OpenWire/data/news_history.json', url: 'https://news.google.com/rss/search?q=%22history+museum%22+OR+archaeology+OR+%22historical+discovery%22+OR+%22American+history%22&hl=en-US&gl=US&ceid=US%3Aen', isVisible: true, isCustom: false },
+  { id: 'SCIENCE', label: 'Science', file: '/OpenWire/data/news_science.json', url: 'https://news.google.com/rss/headlines/section/topic/SCIENCE', isVisible: true, isCustom: false },
   { id: 'LATEST', label: 'Latest', file: '/OpenWire/data/news_latest.json', url: 'https://news.google.com/rss', isVisible: true, isCustom: false },
   { id: 'AI', label: 'AI', file: '/OpenWire/data/news_ai.json', url: 'https://news.google.com/rss/search?q=%22Artificial+Intelligence%22+OR+OpenAI+OR+%22machine+learning%22+OR+AI+when%3A3d',
     keywords: ['artificial intelligence', 'OpenAI', 'AI', 'machine learning', 'ChatGPT'], isVisible: true, isCustom: false },
@@ -31,10 +41,6 @@ export const DEFAULT_TOPICS = [
   { id: 'POLITICS', label: 'Politics', file: '/OpenWire/data/news_politics.json', url: 'https://news.google.com/rss/search?q=politics+OR+government&hl=en-US&gl=US&ceid=US:en', isVisible: true, isCustom: false },
   { id: 'FINANCE', label: 'Finance', file: '/OpenWire/data/news_finance.json', url: 'https://news.google.com/rss/search?q=financial+markets+OR+investing+OR+banking&hl=en-US&gl=US&ceid=US:en', isVisible: true, isCustom: false },
   { id: 'LIFESTYLE', label: 'Lifestyle', file: '/OpenWire/data/news_lifestyle.json', url: 'https://news.google.com/rss/search?q=lifestyle+OR+fashion+OR+design&hl=en-US&gl=US&ceid=US:en', isVisible: true, isCustom: false },
-  { id: 'TECHNOLOGY', label: 'Tech', file: '/OpenWire/data/news_technology.json', url: 'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY', isVisible: true, isCustom: false },
-  { id: 'WORLD', label: 'World', file: '/OpenWire/data/news_world.json', url: 'https://news.google.com/rss/headlines/section/topic/WORLD', isVisible: true, isCustom: false },
-  { id: 'SCIENCE', label: 'Science', file: '/OpenWire/data/news_science.json', url: 'https://news.google.com/rss/headlines/section/topic/SCIENCE', isVisible: true, isCustom: false },
-  { id: 'ENTERTAINMENT', label: 'Entertainment', file: '/OpenWire/data/news_entertainment.json', url: 'https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT', isVisible: true, isCustom: false },
   { id: 'SPORTS', label: 'Sports', file: '/OpenWire/data/news_sports.json', url: 'https://news.google.com/rss/headlines/section/topic/SPORTS', isVisible: true, isCustom: false },
 ];
 
@@ -69,10 +75,10 @@ function loadCustomTopics() {
 function loadHiddenTopicIds() {
   try {
     const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY_HIDDEN) : null;
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : []);
+    const parsed = raw ? JSON.parse(raw) : DEFAULT_HIDDEN_TOPICS;
+    return new Set(Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : DEFAULT_HIDDEN_TOPICS);
   } catch {
-    return new Set();
+    return new Set(DEFAULT_HIDDEN_TOPICS);
   }
 }
 
