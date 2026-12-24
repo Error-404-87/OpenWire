@@ -22,8 +22,11 @@ export function installPublisherOrder(strip){
  let current=reconcileOrder(defaults,saved),draft=[...current];
  function apply(){for(const name of current)strip.append(links.get(name));}
  apply();
- const button=document.createElement('button');button.type='button';button.id='dispatchesPublisherOrder';button.className='dispatches-order-button';button.textContent='⚙';button.setAttribute('aria-label','Reorder publisher logos');button.title='Reorder publisher logos';
- strip.parentElement.insertBefore(button,document.getElementById('dispatchesMorePublishers'));
+ const menu=document.getElementById('headerMenuDropdown'),menuToggle=document.getElementById('menuToggleBtn');
+ if(!menu||!menuToggle)return;
+ const button=document.createElement('button');button.type='button';button.id='dispatchesPublisherOrder';button.className='menu-item-btn';button.setAttribute('aria-label','Reorder publisher logos');button.setAttribute('aria-haspopup','dialog');button.title='Reorder publisher logos';
+ button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M14 7h6m-3-3 3 3-3 3M10 17H4m3-3-3 3 3 3"/></svg><span>Reorder Publisher Logos</span>';
+ const topics=document.getElementById('openTopicsBtn');if(topics?.parentElement===menu)topics.after(button);else menu.append(button);
  const dialog=document.createElement('dialog');dialog.id='dispatchesPublisherOrderDialog';dialog.className='dispatches-order-dialog';dialog.setAttribute('aria-labelledby','dispatchesOrderTitle');
  dialog.innerHTML='<div class="dispatches-dialog-title"><h2 id="dispatchesOrderTitle">Publisher order</h2><button type="button" data-action="cancel" aria-label="Close publisher order">×</button></div><p>Use ↑ and ↓ to rearrange logos, or move one to first.</p><ol class="dispatches-order-list"></ol><p class="dispatches-order-status" role="status" aria-live="polite"></p><div class="dispatches-order-actions"><button type="button" data-action="reset">Reset order</button><button type="button" data-action="save">Save order</button></div>';
  document.body.append(dialog);
@@ -40,7 +43,7 @@ export function installPublisherOrder(strip){
   }
   if(focusName){const controls=[...list.querySelectorAll('button')];(controls.find(b=>b.dataset.name===focusName&&b.dataset.action===focusAction&&!b.disabled)||controls.find(b=>b.dataset.name===focusName&&!b.disabled))?.focus({preventScroll:true});}
  }
- button.addEventListener('click',()=>{draft=[...current];status.textContent='';render();dialog.showModal();});
+ button.addEventListener('click',()=>{if(menuToggle.getAttribute('aria-expanded')==='true')menuToggle.click();draft=[...current];status.textContent='';render();dialog.showModal();});
  dialog.addEventListener('click',e=>{
   const action=e.target.closest('button')?.dataset.action;
   if(action==='cancel'){dialog.close();return;}
@@ -52,5 +55,5 @@ export function installPublisherOrder(strip){
   const to=action==='first'?0:action==='up'?from-1:from+1;
   draft=movePublisher(draft,from,to);render(name,action);status.textContent=name+' is now number '+(draft.indexOf(name)+1)+'.';
  });
- dialog.addEventListener('close',()=>button.focus({preventScroll:true}));
+ dialog.addEventListener('close',()=>menuToggle.focus({preventScroll:true}));
 }

@@ -7,7 +7,7 @@ const q=id=>document.getElementById(id);
 const critical=document.createElement('style');
 critical.textContent='#dispatchesSources,#topicsBar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%;min-width:0;white-space:nowrap;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none}#dispatchesSources>a,#topicsBar>button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}#dispatchesSources::-webkit-scrollbar,#topicsBar::-webkit-scrollbar{display:none}.menu-bmc-container,.bmc-btn-container,#bmc-wbtn{display:none!important}';
 document.head.append(critical);
-const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/dispatches-masthead-v5.css',import.meta.url);document.head.append(sheet);
+const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/dispatches-masthead-v6.css',import.meta.url);document.head.append(sheet);
 document.querySelector('.brand-logo')?.remove();
 const title=document.querySelector('.brand-title');
 if(title&&!title.querySelector('.dispatches-period')){const dot=document.createElement('span');dot.className='dispatches-period';dot.textContent='.';dot.setAttribute('aria-hidden','true');title.append(dot);}
