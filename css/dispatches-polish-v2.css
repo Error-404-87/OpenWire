@@ -1,0 +1,74 @@
+/* The Dispatches, second presentation pass: publisher ribbon and saved edition. */
+.dispatches-name { min-width:0; }
+.dispatches-date { color:#bdc9d8; font-size:.68rem; letter-spacing:.075em; margin-top:4px; text-transform:uppercase; }
+.header-container,.feed-container { max-width:1240px; }
+.dispatches-sources { display:flex; gap:7px; overflow-x:auto; scrollbar-width:thin; scrollbar-color:#455369 transparent; padding:9px 0; margin-bottom:3px; border-bottom:1px solid #354356; }
+.dispatches-source-link { flex:0 0 auto; display:flex; align-items:center; gap:6px; color:#e4e9f2; padding:7px 9px; border-radius:5px; text-decoration:none; border:1px solid #2c3e51; background:#0f1a29; font:700 .69rem var(--font-sans); }
+.dispatches-source-link:hover,.dispatches-source-link:focus-visible { border-color:#dcb47e; background:#213246; }
+.dispatches-source-icon { display:block; width:16px; height:16px; object-fit:contain; flex:none; border-radius:3px; }
+.dispatches-source-link:nth-child(1),.dispatches-source-link:nth-child(8),.dispatches-source-link:nth-child(10) { font-family:var(--font-serif); font-size:.81rem; }
+.dispatches-source-link:nth-child(17) { color:#f4b0b8; letter-spacing:.04em; }
+.topics-bar { position:relative; scroll-snap-type:x proximity; }
+.topic-pill { scroll-snap-align:start; }
+body:has(.topic-pill[data-topic="HORROR"].active) .flip-tag,body:has(.topic-pill[data-topic="HORROR"].active) .dispatches-story-kicker { background:#a73f4a; color:#fff6ef; }
+body:has(.topic-pill[data-topic="VERMONT"].active) .flip-tag,body:has(.topic-pill[data-topic="ADDISON"].active) .flip-tag,body:has(.topic-pill[data-topic="VERMONT"].active) .dispatches-story-kicker,body:has(.topic-pill[data-topic="ADDISON"].active) .dispatches-story-kicker { background:#a8dec3;color:#10281d; }
+body:has(.topic-pill[data-topic="TECHNOLOGY"].active) .flip-tag,body:has(.topic-pill[data-topic="TECHNOLOGY"].active) .dispatches-story-kicker { background:#a0c9f2;color:#122738; }
+body:has(.topic-pill[data-topic="ENTERTAINMENT"].active) .flip-tag,body:has(.topic-pill[data-topic="ENTERTAINMENT"].active) .dispatches-story-kicker { background:#c6a3e3;color:#261b34; }
+.dispatches-edition[hidden] { display:none !important; }
+.dispatches-edition-head { display:flex; justify-content:space-between; align-items:center; margin:3px 0 9px; gap:12px; }
+.dispatches-edition-label { font-size:.72rem; text-transform:uppercase; letter-spacing:.10em; color:#e5be84;font-weight:800; }
+.dispatches-edition-stamp { font-size:.71rem;color:#a6b8c9; }
+.dispatches-story-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:13px; }
+.dispatches-story { grid-column:span 4; position:relative; display:flex; align-items:flex-end; overflow:hidden; min-height:150px; border:1px solid #34445b; border-radius:11px; text-decoration:none; color:#f8f3e9; background:linear-gradient(145deg,#243247,#101925); box-shadow:0 10px 20px #0003; }
+.dispatches-story:first-child { grid-column:span 8; grid-row:span 2; min-height:390px; }
+.dispatches-story:nth-child(2),.dispatches-story:nth-child(3) { grid-column:span 4; }
+.dispatches-story.has-photo { min-height:215px; }
+.dispatches-story:first-child.has-photo { min-height:420px; }
+.dispatches-story-photo { position:absolute; width:100%;height:100%; inset:0; object-fit:cover; display:block; }
+.dispatches-story.has-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#080c15fa 0%,#0a1421bf 27%,#101d2a0b 85%); pointer-events:none; }
+.dispatches-story-inner { z-index:1;position:relative;width:100%;padding:14px; }
+.dispatches-story:first-child .dispatches-story-inner { padding:21px; }
+.dispatches-story-kicker { display:inline-block; font:800 .62rem var(--font-sans); letter-spacing:.06em; padding:4px 7px; color:#1b1a19; background:#e0b479; border-radius:4px; margin-bottom:7px; }
+.dispatches-story-title { font:700 clamp(1rem,1.7vw,1.35rem)/1.2 var(--font-serif); letter-spacing:-.015em; margin:0; overflow-wrap:anywhere; }
+.dispatches-story:first-child .dispatches-story-title { font-size:clamp(1.5rem,3vw,2.55rem); }
+.dispatches-story-meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px; color:#c5d0dc; margin-top:8px; font:600 .69rem var(--font-sans); }
+.dispatches-story-meta time { margin-left:auto; white-space:nowrap; font-weight:400; }
+.dispatches-story:hover,.dispatches-story:focus-visible { border-color:#e2b982; }
+.dispatches-edition-visible #loadingState { padding:14px 0 8px; margin:8px 0; }
+.dispatches-edition-visible #loadingState .state-title { font:600 .83rem var(--font-sans);color:#c4cfda; }
+.dispatches-edition-visible #loadingState .state-desc { display:none; }
+.dispatches-edition-visible #errorState { padding:14px 8px; margin:8px 0; }
+@media(max-width:700px) {
+  .dispatches-date {font-size:.58rem;letter-spacing:.035em;margin-top:3px;}
+  .dispatches-sources {gap:5px;padding:6px 0;scrollbar-width:none;}
+  .dispatches-source-link {font-size:.66rem;padding:6px 8px;}
+  .dispatches-story-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .dispatches-story,.dispatches-story:nth-child(2),.dispatches-story:nth-child(3) {grid-column:span 1;min-height:135px;}
+  .dispatches-story.has-photo {min-height:195px;}
+  .dispatches-story:first-child {grid-column:span 2;grid-row:span 1;min-height:170px;}
+  .dispatches-story:first-child.has-photo {min-height:280px;}
+  .dispatches-story-inner {padding:10px;}
+  .dispatches-story:first-child .dispatches-story-inner {padding:13px;}
+  .dispatches-story-title {font-size:1.02rem;}
+  .dispatches-story:first-child .dispatches-story-title {font-size:1.55rem;}
+  .dispatches-story-kicker {font-size:.56rem; padding:4px 5px;}
+  .dispatches-story-meta {font-size:.63rem;gap:4px;}
+  .dispatches-story-meta time {margin-left:0;}
+}
+
+/* Wide-screen magazine spread: a photographic lead beside two stacked stories.
+   Keep upstream article order and mobile card layout. */
+@media(min-width:950px) {
+  .feed-list[style*="display: flex"] { display:grid !important;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px; }
+  .feed-list > * { grid-column:1/-1;min-width:0; }
+  .feed-list > .flip-hero:not(.news-card--no-photo):has(+ .flip-grid) { grid-column:span 7; min-height:460px; }
+  .feed-list > .flip-hero:not(.news-card--no-photo) + .flip-grid { grid-column:span 5;grid-template-columns:1fr;grid-template-rows:1fr 1fr; }
+  .feed-list > .flip-hero:not(.news-card--no-photo) + .flip-grid .flip-tile { position:relative; min-height:220px; justify-content:flex-end; }
+  .feed-list > .flip-hero:not(.news-card--no-photo) + .flip-grid .flip-tile:not(.news-card--no-photo) .flip-tile-media { position:absolute;width:100%;height:100%;inset:0; }
+  .feed-list > .flip-hero:not(.news-card--no-photo) + .flip-grid .flip-tile:not(.news-card--no-photo) .flip-tile-body { position:relative; flex:0 0 auto; background:linear-gradient(0deg,#08111df5,#0b1624c9 68%,transparent); padding-top:35px; }
+  .feed-list > .flip-hero:not(.news-card--no-photo) + .flip-grid .flip-tile:not(.news-card--no-photo) .flip-tile-title { color:#fff8e8; }
+}
+
+/* Keep the publisher ribbon directly under the sticky masthead, at every width. */
+.app-header .dispatches-sources { max-width:1200px; width:calc(100% - 40px); margin:0 auto; border-bottom:0; border-top:1px solid #324357; padding:6px 0 8px; }
+@media(max-width:700px) { .app-header .dispatches-sources { width:calc(100% - 22px); padding:5px 0 6px; } .app-header .dispatches-source-link {padding:5px 7px;} }
