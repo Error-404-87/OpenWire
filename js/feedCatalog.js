@@ -979,7 +979,7 @@ export const FEED_CATALOG = [
     "id": "dispatch_addison",
     "name": "Addison Independent",
     "domain": "addisonindependent.com",
-    "url": "https://news.google.com/rss/search?q=site%3Aaddisonindependent.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://news.google.com/rss/search?q=site%3Aaddisonindependent.com+when%3A30d+-classified+-subscription&hl=en-US&gl=US&ceid=US%3Aen",
     "topics": [
       "ADDISON",
       "VERMONT"
@@ -1071,7 +1071,7 @@ export const FEED_CATALOG = [
     "id": "dispatch_middlebury",
     "name": "Middlebury Campus",
     "domain": "middleburycampus.com",
-    "url": "https://news.google.com/rss/search?q=site%3Amiddleburycampus.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://news.google.com/rss/search?q=site%3Amiddleburycampus.com+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
     "topics": [
       "ADDISON"
     ],
@@ -1384,5 +1384,19 @@ export const FEED_CATALOG = [
     "enabled": true,
     "category": "History",
     "kind": "publisher"
+  },
+  {
+    "id": "dispatch_rumorguard",
+    "name": "RumorGuard",
+    "domain": "rumorguard.org",
+    "url": "https://news.google.com/rss/search?q=site%3Arumorguard.org+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+    "topics": [
+      "TOP",
+      "HISTORY"
+    ],
+    "maxArticles": 7,
+    "enabled": true,
+    "category": "History",
+    "kind": "aggregator"
   }
 ];

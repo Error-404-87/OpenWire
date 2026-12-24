@@ -18,3 +18,6 @@ npm run build:docs
 Review that the U.S., Addison County, Vermont, Horror, Film & TV, Technology, History & Curiosities and Science tabs still load. Commit generated docs for branch-based Pages or let the original Actions workflow generate them for Actions-based Pages.
 
 No private calendars, NAS addresses or credentials are embedded. All news source configuration is public. 
+
+## Fast initial display
+The fork-only `js/dispatches-presentation.js` and `data/dispatches-edition.json` provide a dated first-screen edition of public headlines and publisher links while the original live engine loads. A newer successful local cache takes precedence. The normal live news cards replace the preview automatically on success; on failure the dated preview remains readable. This is presentation only, not a replacement RSS or article-routing backend. The preloaded edition records public headline metadata (not article text); it is a fallback, not a claim of current live coverage. The original refresh and source settings continue to operate. The publisher ribbon links directly to websites.
