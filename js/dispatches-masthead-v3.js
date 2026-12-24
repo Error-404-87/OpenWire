@@ -1,12 +1,13 @@
 // Fork-only masthead. No dependency on upstream feed fetching or article routing.
 import {PUBLISHER_ART} from './dispatches-publisher-art.js';
+import {installPublisherOrder} from './dispatches-publisher-order.js';
 const q=id=>document.getElementById(id);
 
 // Create the fork's new header without replacing any upstream dialog or control.
 const critical=document.createElement('style');
 critical.textContent='#dispatchesSources,#topicsBar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%;min-width:0;white-space:nowrap;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none}#dispatchesSources>a,#topicsBar>button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}#dispatchesSources::-webkit-scrollbar,#topicsBar::-webkit-scrollbar{display:none}.menu-bmc-container,.bmc-btn-container,#bmc-wbtn{display:none!important}';
 document.head.append(critical);
-const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/dispatches-masthead-v4.css',import.meta.url);document.head.append(sheet);
+const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../css/dispatches-masthead-v5.css',import.meta.url);document.head.append(sheet);
 document.querySelector('.brand-logo')?.remove();
 const title=document.querySelector('.brand-title');
 if(title&&!title.querySelector('.dispatches-period')){const dot=document.createElement('span');dot.className='dispatches-period';dot.textContent='.';dot.setAttribute('aria-hidden','true');title.append(dot);}
@@ -63,7 +64,10 @@ function decoratePublishers(){
   a.setAttribute('aria-label',name);
  }
 }
-if(strip){new MutationObserver(decoratePublishers).observe(strip,{childList:true});decoratePublishers();}
+if(strip){new MutationObserver(decoratePublishers).observe(strip,{childList:true});decoratePublishers();
+ const setupOrder=new MutationObserver(()=>{if(strip.querySelector('a[data-publisher]')){setupOrder.disconnect();installPublisherOrder(strip);}});
+ if(strip.querySelector('a[data-publisher]'))installPublisherOrder(strip);else setupOrder.observe(strip,{childList:true});
+}
 q('dispatchesMorePublishers')?.addEventListener('click',()=>{
  if(!strip)return;
  const atEnd=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-12;
