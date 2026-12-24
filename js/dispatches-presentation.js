@@ -2,6 +2,7 @@
 // article rules, live requests or routing. It paints public headline links
 // while upstream processors finish, and respects saved source preferences.
 import { getAllSources, isSourceEnabled, getDisabledSourceKeys } from './feedRegistry.js';
+import './dispatches-masthead-v3.js';
 
 const sources = [
   ['NYT','New York Times','https://www.nytimes.com/','nytimes.com'],
