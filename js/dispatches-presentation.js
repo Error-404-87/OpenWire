@@ -5,14 +5,19 @@ import { getAllSources, isSourceEnabled, getDisabledSourceKeys } from './feedReg
 import './dispatches-masthead-v3.js';
 
 const sources = [
-  ['NYT','New York Times','https://www.nytimes.com/','nytimes.com'],
+  ['New York Times','New York Times','https://www.nytimes.com/','nytimes.com'],
+  ['USA Today','USA Today','https://www.usatoday.com/','usatoday.com'],
   ['AP','AP News','https://apnews.com/','apnews.com'],
   ['Reuters','Reuters','https://www.reuters.com/','reuters.com'],
   ['NPR','NPR','https://www.npr.org/','npr.org'],
   ['NBC','NBC News','https://www.nbcnews.com/','nbcnews.com'],
-  ['USA TODAY','USA Today','https://www.usatoday.com/','usatoday.com'],
+  ['ABC','ABC News','https://abcnews.com/','abcnews.com'],
+  ['CBS','CBS News','https://www.cbsnews.com/','cbsnews.com'],
+  ['PBS NewsHour','PBS NewsHour','https://www.pbs.org/newshour/','pbs.org'],
   ['The Week','The Week','https://theweek.com/','theweek.com'],
-  ['The Guardian','The Guardian','https://www.theguardian.com/us','theguardian.com'],
+  ['The Guardian','The Guardian','https://www.theguardian.com/international','theguardian.com'],
+  ['BBC News','BBC News','https://www.bbc.com/news','bbc.com'],
+  ['ProPublica','ProPublica','https://www.propublica.org/','propublica.org'],
   ['RumorGuard','RumorGuard','https://www.rumorguard.org/','rumorguard.org'],
   ['Addison Independent','Addison Independent','https://www.addisonindependent.com/','addisonindependent.com'],
   ['VTDigger','VTDigger','https://vtdigger.org/','vtdigger.org'],
@@ -25,16 +30,31 @@ const sources = [
   ['Rue Morgue','Rue Morgue','https://rue-morgue.com/','rue-morgue.com'],
   ['Bloody Disgusting','Bloody Disgusting','https://bloody-disgusting.com/','bloody-disgusting.com'],
   ['Dread Central','Dread Central','https://www.dreadcentral.com/','dreadcentral.com'],
-  ['Shudder','Shudder','https://www.shudder.com/','shudder.com'],
+  ['Shudder','Shudder','https://watch.shudder.com/grid?gridviewconfigid=bf281070-deae-401d-9cfe-b56b0234dc1b','shudder.com'],
   ['Collider','Collider','https://collider.com/','collider.com'],
+  ['IndieWire','IndieWire','https://www.indiewire.com/','indiewire.com'],
+  ['The Digital Bits','The Digital Bits','https://thedigitalbits.com/','thedigitalbits.com'],
   ['TV Insider','TV Insider','https://www.tvinsider.com/shows/calendar/','tvinsider.com'],
   ['Android Authority','Android Authority','https://www.androidauthority.com/','androidauthority.com'],
   ['Android Police','Android Police','https://www.androidpolice.com/','androidpolice.com'],
   ['The Verge','The Verge','https://www.theverge.com/','theverge.com'],
   ['SammyFans','SammyFans','https://www.sammyfans.com/','sammyfans.com'],
+  ['9to5Google','9to5Google','https://9to5google.com/','9to5google.com'],
+  ['XDA','XDA','https://www.xda-developers.com/','xda-developers.com'],
+  ['Ars Technica','Ars Technica','https://arstechnica.com/','arstechnica.com'],
+  ['Hackaday','Hackaday','https://hackaday.com/','hackaday.com'],
+  ['The Register','The Register','https://www.theregister.com/','theregister.com'],
+  ['ServeTheHome','ServeTheHome','https://www.servethehome.com/','servethehome.com'],
+  ['Jeff Geerling','Jeff Geerling','https://www.jeffgeerling.com/','jeffgeerling.com'],
+  ['selfh.st','selfh.st','https://selfh.st/','selfh.st'],
+  ['Time Extension','Time Extension','https://www.timeextension.com/','timeextension.com'],
+  ['Liliputing','Liliputing','https://liliputing.com/','liliputing.com'],
   ['Polygon','Polygon','https://www.polygon.com/','polygon.com'],
   ['GitHub','GitHub Blog','https://github.blog/','github.blog'],
   ['Mental Floss','Mental Floss','https://www.mentalfloss.com/','mentalfloss.com'],
+  ['Smithsonian','Smithsonian','https://www.smithsonianmag.com/','smithsonianmag.com'],
+  ['Public Domain Review','Public Domain Review','https://publicdomainreview.org/','publicdomainreview.org'],
+  ['NASA','NASA','https://www.nasa.gov/','nasa.gov'],
 ];
 const validURL = (input) => {
   try {const u = new URL(input); return ['https:', 'http:'].includes(u.protocol) ? u.href : '';} catch {return '';}
@@ -64,7 +84,7 @@ const mastheadDate = document.getElementById('dispatchesDate');
 if (mastheadDate) mastheadDate.textContent = day(new Date(),true);
 const strip = document.getElementById('dispatchesSources');
 if(strip) for(const [label,name,url,domain] of sources){
-  const link = el('a','dispatches-source-link');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title=name;
+  const link = el('a','dispatches-source-link');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title=name;link.dataset.publisher=name;
   link.append(icon(domain),el('span','',label));strip.append(link);
 }
 const edition = document.getElementById('dispatchesEdition');
