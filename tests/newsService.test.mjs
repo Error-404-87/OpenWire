@@ -176,6 +176,17 @@ test('normalizeFeedItem resolves publisher names from Google News RSS to valid d
   assert.equal(normalized.source, 'The Guardian');
   assert.equal(normalized.domain, 'theguardian.com');
 
+  const addisonItem = {
+    title: 'Local story - Addison Independent',
+    link: 'https://news.google.com/rss/articles/CBMiADDISON',
+    pubDate: '2026-09-16 02:00:00',
+  };
+  const normalizedAddison = normalizeFeedItem(addisonItem, 'VERMONT', 0);
+  assert.equal(normalizedAddison.source, 'Addison Independent');
+  assert.equal(normalizedAddison.domain, 'addisonindependent.com');
+  assert.equal(normalizedAddison.rule.domain, 'addisonindependent.com');
+  assert.ok(normalizedAddison.badge);
+
   // Unknown publisher without a dot must not generate an invalid domain (avoids 404 favicons)
   const unknownSourceItem = {
     title: 'Random Story - Unknown Channel Without Dot',

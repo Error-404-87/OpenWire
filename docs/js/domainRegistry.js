@@ -137,6 +137,7 @@ export const KNOWN_PUBLISHER_DOMAINS = {
   'ft': 'ft.com',
   'the economist': 'economist.com',
   'economist': 'economist.com',
+  'addison independent': 'addisonindependent.com',
   'reuters': 'reuters.com',
   'associated press': 'apnews.com',
   'ap news': 'apnews.com',
