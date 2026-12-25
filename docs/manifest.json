@@ -24,31 +24,31 @@
   },
   "icons": [
     {
-      "src": "/OpenWire/icons/icon-192.png",
+      "src": "/OpenWire/icons/broadcast-v1-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/OpenWire/icons/icon-maskable-192.png",
+      "src": "/OpenWire/icons/broadcast-v1-icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/OpenWire/icons/icon-512.png",
+      "src": "/OpenWire/icons/broadcast-v1-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/OpenWire/icons/icon-maskable-512.png",
+      "src": "/OpenWire/icons/broadcast-v1-icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/OpenWire/icons/icon.svg",
+      "src": "/OpenWire/icons/broadcast-v1-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

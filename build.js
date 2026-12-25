@@ -93,6 +93,9 @@ export function transformHtml(sourceHtml, base) {
     html = html.replace(/<base href="[^"]*">/, `<base href="${base}">`);
   }
 
+  // Keep unique branding asset URLs distinct from browser-cached legacy icons.
+  html = html.replace(/href="\.\/(manifest-broadcast-v1\.json|icons\/broadcast-v1-[^"]+)"/g, `href="${base}$1"`);
+
   // 2. Prefix specific asset paths so they resolve consistently even without trailing slash
   html = html.replace(/href="\.\/manifest\.json"/g, `href="${base}manifest.json"`);
   html = html.replace(/href="\.\/icons\/icon\.svg"/g, `href="${base}icons/icon.svg"`);
@@ -196,6 +199,7 @@ export function transformServiceWorker(sourceSw, base, cacheKey, revision = 'v22
     sw = sw.replace(target, replacement);
   }
 
+  sw = sw.replace(/'\.\/(manifest-broadcast-v1\.json|icons\/broadcast-v1-[^']+)'/g, `'${base}$1'`);
   return sw;
 }
 
@@ -339,7 +343,9 @@ export function compileTarget({ name, base, outDir, cacheKey }) {
 
   // 5. Transform and write manifest.json
   const manifestSrc = fs.readFileSync(path.join(__dirname, 'manifest.json'), 'utf-8');
-  fs.writeFileSync(path.join(outDir, 'manifest.json'), transformManifest(manifestSrc, base), 'utf-8');
+  const compiledManifest = transformManifest(manifestSrc, base);
+  fs.writeFileSync(path.join(outDir, 'manifest.json'), compiledManifest, 'utf-8');
+  fs.writeFileSync(path.join(outDir, 'manifest-broadcast-v1.json'), compiledManifest, 'utf-8');
 
   // 6. Transform and write sw.js
   const swSrc = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf-8');

@@ -1,7 +1,7 @@
 // Render the canonical vector; Sharp is an authoring tool, not an app dependency.
 // Usage: node scripts/generate-icons.mjs [path-to-sharp-module]
 import { createRequire } from 'node:module';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,4 +39,8 @@ entries.forEach((entry, i) => {
   offset += entry.length;
 });
 await writeFile(path.join(root, 'favicon.ico'), Buffer.concat([header, ...entries]));
-console.log('Rendered OpenWire editorial cards icons and favicon.');
+for (const file of ['icon.svg', 'icon-32.png', 'icon-96.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png']) {
+  await copyFile(path.join(root, 'icons', file), path.join(root, 'icons', 'broadcast-v1-' + file));
+}
+await copyFile(path.join(root, 'favicon.ico'), path.join(root, 'icons', 'broadcast-v1-favicon.ico'));
+console.log('Rendered The Dispatches broadcast signal icons and favicon.');

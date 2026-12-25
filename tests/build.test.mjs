@@ -241,6 +241,23 @@ test('compileTarget generates valid docs distribution with .nojekyll', () => {
   assert.equal(manifest.start_url, '/OpenWire/');
   assert.equal(manifest.id, '/OpenWire/openwire-reader');
 
+  // Android install metadata must reference fresh, uniquely named icon URLs.
+  assert.ok(indexHtml.includes('href="/OpenWire/manifest-broadcast-v1.json"'));
+  const installManifest = JSON.parse(fs.readFileSync(path.join(tempDocsDir, 'manifest-broadcast-v1.json'), 'utf8'));
+  assert.deepEqual(installManifest, manifest);
+  assert.equal(installManifest.icons.length, 5);
+  for (const icon of installManifest.icons) {
+    assert.match(icon.src, /^\/OpenWire\/icons\/broadcast-v1-/);
+    assert.ok(fs.existsSync(path.join(tempDocsDir, icon.src.replace('/OpenWire/', ''))));
+    const oldPath = icon.src.replace('/OpenWire/', '').replace('broadcast-v1-', '');
+    assert.deepEqual(fs.readFileSync(path.join(tempDocsDir, icon.src.replace('/OpenWire/', ''))),
+      fs.readFileSync(path.join(tempDocsDir, oldPath)));
+  }
+  const brandingWorker = fs.readFileSync(path.join(tempDocsDir, 'sw.js'), 'utf8');
+  assert.ok(brandingWorker.includes("'/OpenWire/manifest-broadcast-v1.json'"));
+  assert.ok(brandingWorker.includes("'/OpenWire/icons/broadcast-v1-icon-maskable-192.png'"));
+  assert.ok(brandingWorker.includes("cache: 'reload'"));
+
   // Verify TARGETS configuration has docs
   assert.ok(TARGETS.docs);
   assert.equal(TARGETS.docs.base, '/OpenWire/');

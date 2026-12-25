@@ -7,7 +7,7 @@
  */
 
 const CACHE_PREFIX = 'openwire-pwa-docs-';
-const CACHE_NAME = 'openwire-pwa-docs-5403075db73004aa';
+const CACHE_NAME = 'openwire-pwa-docs-3c232633307e4634';
 const DATA_CACHE_NAME = CACHE_PREFIX + 'news';
 const STATIC_ASSETS = [
   '/OpenWire/',
@@ -29,6 +29,7 @@ const STATIC_ASSETS = [
   '/OpenWire/js/fetchProxy.js',
   '/OpenWire/js/pwa.js',
   '/OpenWire/manifest.json',
+  '/OpenWire/manifest-broadcast-v1.json',
   '/OpenWire/favicon.ico',
   '/OpenWire/icons/icon.svg',
   '/OpenWire/icons/icon-32.png',
@@ -36,7 +37,15 @@ const STATIC_ASSETS = [
   '/OpenWire/icons/icon-192.png',
   '/OpenWire/icons/icon-512.png',
   '/OpenWire/icons/icon-maskable-192.png',
-  '/OpenWire/icons/icon-maskable-512.png'
+  '/OpenWire/icons/icon-maskable-512.png',
+  '/OpenWire/icons/broadcast-v1-icon.svg',
+  '/OpenWire/icons/broadcast-v1-icon-32.png',
+  '/OpenWire/icons/broadcast-v1-icon-96.png',
+  '/OpenWire/icons/broadcast-v1-icon-192.png',
+  '/OpenWire/icons/broadcast-v1-icon-512.png',
+  '/OpenWire/icons/broadcast-v1-icon-maskable-192.png',
+  '/OpenWire/icons/broadcast-v1-icon-maskable-512.png',
+  '/OpenWire/icons/broadcast-v1-favicon.ico'
 ];
 const SHELL_URLS = new Set(STATIC_ASSETS.map((asset) => new URL(asset, self.registration.scope).href));
 
@@ -44,7 +53,7 @@ const SHELL_URLS = new Set(STATIC_ASSETS.map((asset) => new URL(asset, self.regi
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return cache.addAll(STATIC_ASSETS.map((asset) => new Request(asset, { cache: 'reload' })));
     }).then(() => self.skipWaiting())
   );
 });
@@ -75,7 +84,8 @@ self.addEventListener('fetch', (event) => {
   const cleanUrl = new URL(url);
   cleanUrl.search = '';
   const isShell = SHELL_URLS.has(cleanUrl.href);
-  const cacheKey = event.request.mode === 'navigate' && isShell
+  const isAppPage = cleanUrl.href === self.registration.scope || cleanUrl.href === new URL('index.html', self.registration.scope).href;
+  const cacheKey = event.request.mode === 'navigate' && isAppPage
     ? new URL('index.html', self.registration.scope).href : event.request;
   event.respondWith((async () => {
     let cache;

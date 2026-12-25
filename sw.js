@@ -7,7 +7,7 @@
  */
 
 const CACHE_PREFIX = 'openwire-pwa-root-';
-const CACHE_NAME = 'openwire-pwa-root-v36';
+const CACHE_NAME = 'openwire-pwa-root-v37';
 const DATA_CACHE_NAME = CACHE_PREFIX + 'news';
 const STATIC_ASSETS = [
   './',
@@ -29,6 +29,7 @@ const STATIC_ASSETS = [
   './js/fetchProxy.js',
   './js/pwa.js',
   './manifest.json',
+  './manifest-broadcast-v1.json',
   './favicon.ico',
   './icons/icon.svg',
   './icons/icon-32.png',
@@ -36,7 +37,15 @@ const STATIC_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
-  './icons/icon-maskable-512.png'
+  './icons/icon-maskable-512.png',
+  './icons/broadcast-v1-icon.svg',
+  './icons/broadcast-v1-icon-32.png',
+  './icons/broadcast-v1-icon-96.png',
+  './icons/broadcast-v1-icon-192.png',
+  './icons/broadcast-v1-icon-512.png',
+  './icons/broadcast-v1-icon-maskable-192.png',
+  './icons/broadcast-v1-icon-maskable-512.png',
+  './icons/broadcast-v1-favicon.ico'
 ];
 const SHELL_URLS = new Set(STATIC_ASSETS.map((asset) => new URL(asset, self.registration.scope).href));
 
@@ -44,7 +53,7 @@ const SHELL_URLS = new Set(STATIC_ASSETS.map((asset) => new URL(asset, self.regi
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return cache.addAll(STATIC_ASSETS.map((asset) => new Request(asset, { cache: 'reload' })));
     }).then(() => self.skipWaiting())
   );
 });
@@ -75,7 +84,8 @@ self.addEventListener('fetch', (event) => {
   const cleanUrl = new URL(url);
   cleanUrl.search = '';
   const isShell = SHELL_URLS.has(cleanUrl.href);
-  const cacheKey = event.request.mode === 'navigate' && isShell
+  const isAppPage = cleanUrl.href === self.registration.scope || cleanUrl.href === new URL('index.html', self.registration.scope).href;
+  const cacheKey = event.request.mode === 'navigate' && isAppPage
     ? new URL('index.html', self.registration.scope).href : event.request;
   event.respondWith((async () => {
     let cache;

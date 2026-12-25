@@ -1,0 +1,57 @@
+{
+  "name": "The Dispatches",
+  "short_name": "Dispatches",
+  "description": "A cinematic news reader for U.S., Vermont, film, culture and technology.",
+  "id": "/OpenWire/openwire-reader",
+  "start_url": "/OpenWire/",
+  "scope": "/OpenWire/",
+  "display": "fullscreen",
+  "background_color": "#0a111c",
+  "theme_color": "#0a111c",
+  "orientation": "portrait-primary",
+  "share_target": {
+    "action": "/OpenWire/",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "icons": [
+    {
+      "src": "/OpenWire/icons/broadcast-v1-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/OpenWire/icons/broadcast-v1-icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/OpenWire/icons/broadcast-v1-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/OpenWire/icons/broadcast-v1-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/OpenWire/icons/broadcast-v1-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
