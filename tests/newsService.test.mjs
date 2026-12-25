@@ -110,6 +110,14 @@ test('applyStrategyToArticle recomputes targetUrl and status for domain strategi
   assert.equal(smryArticle.badge, 'SMRY');
   assert.ok(smryArticle.targetUrl.startsWith('https://smry.ai/'));
 
+  const addisonArticle = applyStrategyToArticle({
+    domain: 'addisonindependent.com',
+    originalUrl: 'https://www.addisonindependent.com/article',
+  });
+  assert.equal(addisonArticle.rule.strategy, STRATEGIES.SMRY);
+  assert.equal(addisonArticle.status, 'bypassed');
+  assert.equal(addisonArticle.targetUrl, 'https://smry.ai/https://www.addisonindependent.com/article');
+
   // 2. Overriding with RemovePaywall
   const rpArticle = applyStrategyToArticle(sampleArticle, { strategy: STRATEGIES.REMOVEPAYWALL });
   assert.equal(rpArticle.status, 'bypassed');
@@ -185,6 +193,7 @@ test('normalizeFeedItem resolves publisher names from Google News RSS to valid d
   assert.equal(normalizedAddison.source, 'Addison Independent');
   assert.equal(normalizedAddison.domain, 'addisonindependent.com');
   assert.equal(normalizedAddison.rule.domain, 'addisonindependent.com');
+  assert.equal(normalizedAddison.rule.strategy, STRATEGIES.SMRY);
   assert.ok(normalizedAddison.badge);
 
   // Unknown publisher without a dot must not generate an invalid domain (avoids 404 favicons)
@@ -197,6 +206,15 @@ test('normalizeFeedItem resolves publisher names from Google News RSS to valid d
   const normalizedUnknown = normalizeFeedItem(unknownSourceItem, 'GENERAL', 1);
   assert.equal(normalizedUnknown.source, 'Unknown Channel Without Dot');
   assert.equal(normalizedUnknown.domain, '');
+
+  const scopedUnknown = normalizeFeedItem(unknownSourceItem, 'ADDISON', 1, '', 'middleburycampus.com');
+  assert.equal(scopedUnknown.domain, 'middleburycampus.com');
+  assert.equal(scopedUnknown.rule.domain, 'middleburycampus.com');
+
+  assert.equal(normalizeFeedItem({
+    title: 'Campus update - Middlebury Campus',
+    link: 'https://news.google.com/rss/articles/CBMiCAMPUS',
+  }, 'ADDISON', 2).domain, 'middleburycampus.com');
 });
 
 test('feed image extraction tries usable alternatives and embedded photos instead of accepting a logo', () => {

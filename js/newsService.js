@@ -318,7 +318,7 @@ export async function fetchTopHeadlines(topicId = 'TOP', options = {}) {
         const index = next++;
         const config = configs[index];
         try {
-          const articles = await fetchLiveFeedItems(config.url, topicId, 4500);
+          const articles = await fetchLiveFeedItems(config.url, topicId, 4500, config.domain);
           const updatedAt = Date.now();
           saveSourceCache(config.url, articles, updatedAt);
           settled[index] = { config, articles, updatedAt };
@@ -455,7 +455,7 @@ export async function fetchTopHeadlines(topicId = 'TOP', options = {}) {
 /**
  * Normalizes an RSS item across multiple provider formats (feed2json, rss2json).
  */
-export function normalizeFeedItem(item, topicId, index, feedTitle = '') {
+export function normalizeFeedItem(item, topicId, index, feedTitle = '', fallbackDomain = '') {
   const feedLink = item.url || item.link || '';
   const link = decodeEmbeddedGoogleUrl(feedLink) || feedLink;
   const rawTitle = item.title || '';
@@ -474,6 +474,8 @@ export function normalizeFeedItem(item, topicId, index, feedTitle = '') {
     const resolvedFromSource = normalizeDomain(source);
     if (resolvedFromSource) {
       domain = resolvedFromSource;
+    } else if (fallbackDomain) {
+      domain = normalizeDomain(fallbackDomain);
     } else if (link && !link.includes('news.google.com')) {
       domain = normalizeDomain(link);
     } else {
@@ -560,7 +562,7 @@ async function fetchFeedPayload(feedUrl, timeoutMs) {
 }
 
 /** Fetch feed content once per concurrent URL; normalize for each requesting topic. */
-export async function fetchLiveFeedItems(feedUrl, topicId = 'CUSTOM', timeoutMs = 6000) {
+export async function fetchLiveFeedItems(feedUrl, topicId = 'CUSTOM', timeoutMs = 6000, feedDomain = '') {
   if (!pendingFeeds.has(feedUrl)) {
     const pending = fetchFeedPayload(feedUrl, timeoutMs).finally(() => {
       if (pendingFeeds.get(feedUrl) === pending) pendingFeeds.delete(feedUrl);
@@ -569,7 +571,7 @@ export async function fetchLiveFeedItems(feedUrl, topicId = 'CUSTOM', timeoutMs 
   }
   const payload = await pendingFeeds.get(feedUrl);
   const articles = await Promise.all(payload.items.map(async (item, index) => {
-    const article = normalizeFeedItem(item, topicId, index, payload.title);
+    const article = normalizeFeedItem(item, topicId, index, payload.title, feedDomain);
     if (!isGoogleNewsUrl(article.originalUrl)) return article;
     const resolved = await resolvePublisherUrl(article.originalUrl);
     return resolved ? applyStrategyToArticle({ ...article, originalUrl: resolved, domain: normalizeDomain(resolved) }) : article;

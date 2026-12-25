@@ -60,6 +60,10 @@ test('getDomainRule matches standard bypass domains', () => {
   const ruleNyt = getDomainRule('nytimes.com');
   assert.equal(ruleNyt.strategy, STRATEGIES.SMRY);
 
+  const ruleAddison = getDomainRule('Addison Independent');
+  assert.equal(ruleAddison.domain, 'addisonindependent.com');
+  assert.equal(ruleAddison.strategy, STRATEGIES.SMRY);
+
   const ruleAtlantic = getDomainRule('theatlantic.com');
   assert.equal(ruleAtlantic.strategy, STRATEGIES.SMRY);
 
