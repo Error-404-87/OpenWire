@@ -2,11 +2,12 @@
 // article rules, live requests or routing. It paints public headline links
 // while upstream processors finish, and respects saved source preferences.
 import { getAllSources, isSourceEnabled, getDisabledSourceKeys } from './feedRegistry.js';
+import { applyStrategyToArticle } from './newsService.js';
 import './dispatches-masthead-v3.js';
 
 const sources = [
-  ['New York Times','New York Times','https://www.nytimes.com/','nytimes.com'],
-  ['USA Today','USA Today','https://www.usatoday.com/','usatoday.com'],
+  ['New York Times','New York Times','https://unwall.app/www.nytimes.com/','nytimes.com'],
+  ['USA Today','USA Today','https://unwall.app/eu.usatoday.com/','usatoday.com'],
   ['AP','AP News','https://apnews.com/','apnews.com'],
   ['Reuters','Reuters','https://www.reuters.com/','reuters.com'],
   ['NPR','NPR','https://www.npr.org/','npr.org'],
@@ -22,7 +23,7 @@ const sources = [
   ['Addison Independent','Addison Independent','https://www.addisonindependent.com/','addisonindependent.com'],
   ['VTDigger','VTDigger','https://vtdigger.org/','vtdigger.org'],
   ['Seven Days','Seven Days','https://www.sevendaysvt.com/','sevendaysvt.com'],
-  ['Free Press','Burlington Free Press','https://www.burlingtonfreepress.com/','burlingtonfreepress.com'],
+  ['Free Press','Burlington Free Press','https://unwall.app/eu.burlingtonfreepress.com/','burlingtonfreepress.com'],
   ['Vermont Public','Vermont Public','https://www.vermontpublic.org/','vermontpublic.org'],
   ['WCAX','WCAX','https://www.wcax.com/','wcax.com'],
   ['NBC5','NBC5','https://www.mynbc5.com/','mynbc5.com'],
@@ -108,15 +109,34 @@ function allowed(story){
   return !getDisabledSourceKeys().length;
 }
 function card(story,index,topic){
-  const url=validURL(story.url); if(!url) return null;
-  const a=el('a','dispatches-story');a.href=url;a.rel='noopener noreferrer';
+  const originalUrl=validURL(story.url); if(!originalUrl) return null;
+  const article=applyStrategyToArticle({
+    id:`dispatches-${topic}-${index}`,
+    title:story.title,
+    source:story.source,
+    domain:new URL(originalUrl).hostname,
+    originalUrl,
+  });
+  const container=el('article','dispatches-story');
+  const a=el('a','dispatches-story-link');a.href=article.targetUrl||originalUrl;a.rel='noopener noreferrer';
   const pic=validURL(story.image);if(pic){
     const img=el('img','dispatches-story-photo');img.src=pic;img.alt='';img.loading=index<3?'eager':'lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-    a.classList.add('has-photo');img.addEventListener('error',()=>{img.remove();a.classList.remove('has-photo');},{once:true});a.append(img);
+    container.classList.add('has-photo');img.addEventListener('error',()=>{img.remove();container.classList.remove('has-photo');},{once:true});a.append(img);
   }
   const inner=el('div','dispatches-story-inner');inner.append(el('span','dispatches-story-kicker',topic),el('h3','dispatches-story-title',story.title));
-  const meta=el('div','dispatches-story-meta');const domain=new URL(url).hostname.replace(/^www\./,'');
-  meta.append(icon(domain),el('span','',story.source),el('time','',day(story.date)));inner.append(meta);a.append(inner);return a;
+  const meta=el('div','dispatches-story-meta');const domain=new URL(originalUrl).hostname.replace(/^www\./,'');
+  meta.append(icon(domain),el('span','',story.source),el('time','',day(story.date)));inner.append(meta);a.append(inner);
+  const badge=el('button',`badge badge-${article.status} badge-action dispatches-story-strategy`,article.badge);
+  badge.type='button';
+  badge.title=`Change bypass rule for ${article.domain} (auto-saves)`;
+  badge.setAttribute('aria-label',`Change bypass rule for ${article.domain}`);
+  badge.addEventListener('click',(event)=>{
+    event.preventDefault();
+    event.stopPropagation();
+    document.dispatchEvent(new CustomEvent('openwire:change-bypass-rule',{detail:article}));
+  });
+  container.append(a,badge);
+  return container;
 }
 function paint(){
   if (!edition) return;
@@ -156,5 +176,6 @@ if(edition){
     observer.observe(node,{attributes:true,attributeFilter:['style','hidden','class'],subtree:node===bar,childList:node===bar});
   window.addEventListener('hashchange',paint);
   window.addEventListener('storage',paint);
+  document.addEventListener('openwire:bypass-rules-changed',()=>{rendered='';paint();});
   paint();
 }

@@ -26,6 +26,7 @@ body:has(.topic-pill[data-topic="ENTERTAINMENT"].active) .flip-tag,body:has(.top
 .dispatches-story:first-child.has-photo { min-height:420px; }
 .dispatches-story-photo { position:absolute; width:100%;height:100%; inset:0; object-fit:cover; display:block; }
 .dispatches-story.has-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#080c15fa 0%,#0a1421bf 27%,#101d2a0b 85%); pointer-events:none; }
+.dispatches-story-link { position:absolute;inset:0;display:flex;align-items:flex-end;color:inherit;text-decoration:none; }
 .dispatches-story-inner { z-index:1;position:relative;width:100%;padding:14px; }
 .dispatches-story:first-child .dispatches-story-inner { padding:21px; }
 .dispatches-story-kicker { display:inline-block; font:800 .62rem var(--font-sans); letter-spacing:.06em; padding:4px 7px; color:#1b1a19; background:#e0b479; border-radius:4px; margin-bottom:7px; }
@@ -33,7 +34,8 @@ body:has(.topic-pill[data-topic="ENTERTAINMENT"].active) .flip-tag,body:has(.top
 .dispatches-story:first-child .dispatches-story-title { font-size:clamp(1.5rem,3vw,2.55rem); }
 .dispatches-story-meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px; color:#c5d0dc; margin-top:8px; font:600 .69rem var(--font-sans); }
 .dispatches-story-meta time { margin-left:auto; white-space:nowrap; font-weight:400; }
-.dispatches-story:hover,.dispatches-story:focus-visible { border-color:#e2b982; }
+.dispatches-story:hover,.dispatches-story:focus-within { border-color:#e2b982; }
+.dispatches-story-strategy { position:absolute;top:10px;right:10px;z-index:2; }
 .dispatches-edition-visible #loadingState { padding:14px 0 8px; margin:8px 0; }
 .dispatches-edition-visible #loadingState .state-title { font:600 .83rem var(--font-sans);color:#c4cfda; }
 .dispatches-edition-visible #loadingState .state-desc { display:none; }

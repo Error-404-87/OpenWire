@@ -1559,6 +1559,10 @@ function changeDomainStrategy(domainInput, newStrategy, triggerArticle = null) {
     renderRulesTable();
   }
 
+  if (typeof CustomEvent !== 'undefined') {
+    document.dispatchEvent(new CustomEvent('openwire:bypass-rules-changed'));
+  }
+
   // 3. Show confirmation toast
   const strategyDef = STRATEGY_DEFINITIONS.find((s) => s.id === newStrategy) || { title: newStrategy };
   let toastHtml = `✓ Saved rule: <strong>${domain}</strong> now uses <strong>${strategyDef.title}</strong>`;
@@ -2495,6 +2499,12 @@ function renderRulesTable() {
  * Initializes DOM event handlers.
  */
 function setupEventListeners() {
+  document.addEventListener('openwire:change-bypass-rule', (event) => {
+    if (event.detail && typeof event.detail === 'object') {
+      openStrategySwitcher(event.detail);
+    }
+  });
+
   // Helper to toggle hamburger menu dropdown (accessible to all handlers)
   const toggleMenu = (shouldOpen) => {
     if (!elements.headerMenuDropdown || !elements.menuToggleBtn) return;

@@ -42,6 +42,10 @@ function createApp({ storage = createStorage(), query = '', stubDomainChanges = 
       for (const handler of documentListeners.get(type) || []) handler(event);
       return event;
     },
+    dispatchEvent(event) {
+      for (const handler of documentListeners.get(event.type) || []) handler(event);
+      return true;
+    },
     querySelectorAll: () => [],
     createElement(tag) {
       const node = this.getElementById('generated-' + ++generatedId);
@@ -129,6 +133,7 @@ function createApp({ storage = createStorage(), query = '', stubDomainChanges = 
     dispatch(type) { for (const handler of windowListeners.get(type) || []) handler({}); },
   };
   const context = vm.createContext({ ...services, document, window, localStorage: storage,
+    CustomEvent: class { constructor(type, options = {}) { this.type = type; Object.assign(this, options); } },
     URL, URLSearchParams, console, navigator: {}, history: window.history, setTimeout, clearTimeout });
   vm.runInContext(controllerSource, context, { filename: 'app.js' });
   const get = (id) => document.getElementById(id);
@@ -860,6 +865,22 @@ test('resetting a single custom domain rule updates rawArticles so sorting prese
   resetBtn.dispatch('click');
   assert.equal(vm.runInContext('state.rawArticles[0].rule.strategy', app.context), 'smry');
   assert.equal(vm.runInContext('state.articles[0].rule.strategy', app.context), 'smry');
+});
+
+test('dispatches saved-edition cards can open the normal bypass strategy switcher', () => {
+  const app = createApp();
+  const article = {
+    id: 'dispatches-vermont-0',
+    title: 'Vermont story',
+    domain: 'nytimes.com',
+    originalUrl: 'https://www.nytimes.com/2026/story',
+    rule: services.getDomainRule('nytimes.com'),
+  };
+
+  app.document.dispatchEvent(new app.context.CustomEvent('openwire:change-bypass-rule', { detail: article }));
+
+  assert.equal(app.get('strategySwitcherModal').classList.contains('open'), true);
+  assert.ok(app.get('strategyOptionsList').children.length > 0);
 });
 
 test('changing strategy after an unresolved Google News link does not re-trigger network resolution, and Tab recovers focus if activeElement is disabled', async () => {
