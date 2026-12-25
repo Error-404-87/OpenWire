@@ -7,7 +7,7 @@
  */
 
 const CACHE_PREFIX = 'openwire-pwa-root-';
-const CACHE_NAME = 'openwire-pwa-root-v37';
+const CACHE_NAME = 'openwire-pwa-root-v38';
 const DATA_CACHE_NAME = CACHE_PREFIX + 'news';
 const STATIC_ASSETS = [
   './',
@@ -28,6 +28,8 @@ const STATIC_ASSETS = [
   './js/publisherUrlService.js',
   './js/fetchProxy.js',
   './js/pwa.js',
+  './js/dispatches-personal-links.js',
+  './css/dispatches-masthead-v6.css',
   './manifest.json',
   './manifest-broadcast-v1.json',
   './favicon.ico',
@@ -53,7 +55,7 @@ const SHELL_URLS = new Set(STATIC_ASSETS.map((asset) => new URL(asset, self.regi
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS.map((asset) => new Request(asset, { cache: 'reload' })));
+      return cache.addAll(STATIC_ASSETS.map((asset) => new Request(new URL(asset, self.registration.scope), { cache: 'reload' })));
     }).then(() => self.skipWaiting())
   );
 });

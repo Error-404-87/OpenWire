@@ -22,7 +22,7 @@ function createWorker({ saved, response = new Response('new'), error, keys = [],
     addAll: async () => { if (installError) throw installError; },
   };
   const context = vm.createContext({
-    URL, Response, AbortController, setTimeout, clearTimeout,
+    URL, Request, Response, AbortController, setTimeout, clearTimeout,
     location: { origin: 'https://example.com' },
     self: {
       registration: { scope: 'https://example.com/OpenWire/' },

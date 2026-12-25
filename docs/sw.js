@@ -7,7 +7,7 @@
  */
 
 const CACHE_PREFIX = 'openwire-pwa-docs-';
-const CACHE_NAME = 'openwire-pwa-docs-3c232633307e4634';
+const CACHE_NAME = 'openwire-pwa-docs-a82e9d5959108b1b';
 const DATA_CACHE_NAME = CACHE_PREFIX + 'news';
 const STATIC_ASSETS = [
   '/OpenWire/',
@@ -28,6 +28,8 @@ const STATIC_ASSETS = [
   '/OpenWire/js/publisherUrlService.js',
   '/OpenWire/js/fetchProxy.js',
   '/OpenWire/js/pwa.js',
+  '/OpenWire/js/dispatches-personal-links.js',
+  '/OpenWire/css/dispatches-masthead-v6.css',
   '/OpenWire/manifest.json',
   '/OpenWire/manifest-broadcast-v1.json',
   '/OpenWire/favicon.ico',
@@ -53,7 +55,7 @@ const SHELL_URLS = new Set(STATIC_ASSETS.map((asset) => new URL(asset, self.regi
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS.map((asset) => new Request(asset, { cache: 'reload' })));
+      return cache.addAll(STATIC_ASSETS.map((asset) => new Request(new URL(asset, self.registration.scope), { cache: 'reload' })));
     }).then(() => self.skipWaiting())
   );
 });

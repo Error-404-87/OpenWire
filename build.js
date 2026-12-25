@@ -184,6 +184,8 @@ export function transformServiceWorker(sourceSw, base, cacheKey, revision = 'v22
     ["'./js/publisherUrlService.js'", `'${base}js/publisherUrlService.js'`],
     ["'./js/fetchProxy.js'", `'${base}js/fetchProxy.js'`],
     ["'./js/pwa.js'", `'${base}js/pwa.js'`],
+    ["'./js/dispatches-personal-links.js'", `'${base}js/dispatches-personal-links.js'`],
+    ["'./css/dispatches-masthead-v6.css'", `'${base}css/dispatches-masthead-v6.css'`],
     ["'./manifest.json'", `'${base}manifest.json'`],
     ["'./favicon.ico'", `'${base}favicon.ico'`],
     ["'./icons/icon.svg'", `'${base}icons/icon.svg'`],
