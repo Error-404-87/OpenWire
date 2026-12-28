@@ -46,7 +46,7 @@ final class WidgetStore {
     static void save(Context c,Snapshot s,boolean saveTitles)throws JSONException{
         JSONObject o=new JSONObject();o.put("schema",SCHEMA);o.put("createdAt",Instant.ofEpochMilli(s.created).toString());o.put("todoCount",s.todos);o.put("eventCount",s.events);o.put("schoolCount",s.school);o.put("schoolDate",s.schoolDate);
         if(saveTitles){o.put("todoTitles",new JSONArray(s.todoTitles));o.put("eventTitles",new JSONArray(s.eventTitles));}
-        prefs(c).edit().putString("snapshot",o.toString()).commit();
+        if(!prefs(c).edit().putString("snapshot",o.toString()).commit())throw new JSONException("Could not save snapshot");
     }
     static List<String> local(Context c){
         ArrayList<String> rows=new ArrayList<>();try{JSONArray a=new JSONArray(prefs(c).getString("localNotes","[]"));for(int i=0;i<a.length()&&i<50;i++)rows.add(a.getString(i));}catch(Exception ignored){}return rows;
@@ -54,7 +54,10 @@ final class WidgetStore {
     static void saveLocal(Context c,List<String> rows){prefs(c).edit().putString("localNotes",new JSONArray(rows).toString()).commit();}
     static String safeHub(String value){
         if(value==null||value.trim().isEmpty())return "";
-        try {URI u=new URI(value.trim());if(!"https".equalsIgnoreCase(u.getScheme())||u.getHost()==null||u.getUserInfo()!=null||u.getFragment()!=null||u.getQuery()!=null||!"/reminders".equals(u.getPath()))return null;return u.toASCIIString();}
-        catch(Exception ex){return null;}
+        try{
+            URI u=new URI(value.trim());if(!"https".equalsIgnoreCase(u.getScheme())||u.getHost()==null||u.getUserInfo()!=null||u.getFragment()!=null||!("/reminders".equals(u.getPath())||"/reminders/".equals(u.getPath())))return null;
+            if(u.getQuery()!=null){for(String flag:u.getQuery().split("&"))if(!java.util.Arrays.asList("compact=1","widget=1","add=1").contains(flag))return null;}
+            return new URI("https",null,u.getHost(),u.getPort(),"/reminders",null,null).toASCIIString();
+        }catch(Exception ex){return null;}
     }
 }
