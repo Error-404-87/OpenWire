@@ -28,6 +28,16 @@ const root=path.resolve('docs'),base='https://dispatches.test/OpenWire/';
    assert((await p.locator('#feedUpdateStatus').innerText()).includes('Saved headlines'),'snapshot freshness not labelled');
    console.log(topic,data.length,'headlines',text.slice(0,95).replace(/\n/g,' '));
   }
+  // A fresh public visitor sees setup only, never a private default URL.
+  await p.locator('#menuToggleBtn').tap();
+  await p.getByRole('button',{name:'Set Up Reminders'}).tap();
+  assert.equal(await p.locator('#dispatchesPersonalDialog input[name=reminders]').inputValue(),'');
+  await p.locator('#dispatchesPersonalDialog input[name=reminders]').fill('https://example.org/private-reminders');
+  await p.getByRole('button',{name:'Save shortcuts'}).tap();
+  await p.locator('#menuToggleBtn').tap();
+  assert.equal(await p.getByRole('link',{name:'Open Reminders'}).getAttribute('href'),'https://example.org/private-reminders');
+  assert.equal(await p.getByRole('link',{name:'Add note'}).getAttribute('href'),'https://example.org/private-reminders?add=1');
+  assert(await p.evaluate(()=>localStorage.getItem('dispatches_personal_links_v1').includes('example.org/private-reminders')));
   assert.deepEqual(errors,[]);
   assert(!network.some(url=>url.includes('rss2json')||url.includes('feed2json')),'Fresh local snapshots should not use browser RSS services');
   console.log('PASS mobile real built page, 50 masthead links, default hidden topics, six actual snapshot tabs, no RSS proxy calls/errors',counts);
