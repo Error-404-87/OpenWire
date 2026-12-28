@@ -19,7 +19,20 @@ PY
 if [[ -n "${ECJ_JAR:-}" ]]; then compiler=(java -jar "$ECJ_JAR" -11 -proc:none -encoding UTF-8); else compiler=(javac --release 11 -encoding UTF-8); fi
 "${compiler[@]}" -d "$out/test-classes" src/main/java/com/dispatches/rewindwidget/WidgetPages.java tests/WidgetPagesTest.java
 java -ea -cp "$out/test-classes" com.dispatches.rewindwidget.WidgetPagesTest
-"$BUILD_TOOLS/aapt2" compile --dir src/main/res -o "$out/resources.zip"
+# Per-owner private configuration is generated only into ignored build output.
+# A generic build contains no default destination.
+mkdir -p "$out/private-res"
+cp -R src/main/res/. "$out/private-res/"
+python3 - "$out/private-res/values/default_hub.xml" <<'PY_CONFIG'
+import os,sys,urllib.parse,xml.etree.ElementTree as ET
+raw=os.getenv("PRIVATE_HUB_URL","").strip()
+if raw:
+ u=urllib.parse.urlsplit(raw)
+ assert u.scheme=="https" and u.hostname and not u.username and not u.password and not u.query and not u.fragment and u.path=="/reminders","Private hub must be HTTPS /reminders URL with no credentials or parameters"
+root=ET.Element("resources");field=ET.SubElement(root,"string",{"name":"default_hub_url","translatable":"false"});field.text=raw
+ET.ElementTree(root).write(sys.argv[1],encoding="unicode")
+PY_CONFIG
+"$BUILD_TOOLS/aapt2" compile --dir "$out/private-res" -o "$out/resources.zip"
 "$BUILD_TOOLS/aapt2" link -o "$out/resource.apk" -I "$ANDROID_JAR" --manifest src/main/AndroidManifest.xml --java "$out/gen" "$out/resources.zip"
 mapfile -t sources < <(find src/main/java "$out/gen" -name '*.java' -print)
 "${compiler[@]}" -classpath "$out/android-framework.jar" -d "$out/classes" "${sources[@]}"

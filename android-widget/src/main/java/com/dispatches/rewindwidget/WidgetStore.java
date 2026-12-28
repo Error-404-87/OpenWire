@@ -52,6 +52,10 @@ final class WidgetStore {
         ArrayList<String> rows=new ArrayList<>();try{JSONArray a=new JSONArray(prefs(c).getString("localNotes","[]"));for(int i=0;i<a.length()&&i<50;i++)rows.add(a.getString(i));}catch(Exception ignored){}return rows;
     }
     static void saveLocal(Context c,List<String> rows){prefs(c).edit().putString("localNotes",new JSONArray(rows).toString()).commit();}
+    static String configuredHub(Context c){
+        String stored=safeHub(prefs(c).getString("hub",""));if(stored!=null&&!stored.isEmpty())return stored;
+        String bundled=safeHub(c.getString(R.string.default_hub_url));return bundled==null?"":bundled;
+    }
     static String safeHub(String value){
         if(value==null||value.trim().isEmpty())return "";
         try{

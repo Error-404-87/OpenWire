@@ -24,10 +24,11 @@ public final class SetupActivity extends Activity {
     private void button(String s,Runnable action){Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setOnClickListener(v->action.run());root.addView(b);}
     private void render(){
         ScrollView scroll=new ScrollView(this);root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);int pad=(int)(20*getResources().getDisplayMetrics().density);root.setPadding(pad,pad,pad,pad);root.setBackgroundColor(Color.rgb(16,28,43));scroll.addView(root);setContentView(scroll);scroll.setOnApplyWindowInsetsListener((view,insets)->{view.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});scroll.requestApplyInsets();
-        text("DISPATCHES / DOT REWIND",24);text("Native home-screen widget 0.2",18);
-        text("Refresh the widget from your signed-in private hub. This is manual sync; it never runs in the background or holds a ChatGPT token.",15);
-        hub=new EditText(this);hub.setSingleLine(true);hub.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);hub.setHint("Your private HTTPS /reminders URL");hub.setText(WidgetStore.prefs(this).getString("hub",""));root.addView(hub);
-        button("Refresh widget data (open private hub)",()->refreshHub());
+        text("DISPATCHES / DOT REWIND",24);text("Native home-screen widget 0.3",18);
+        text("Your private hub is ready. Tap Refresh / import, sign in if prompted, then send the snapshot to this app. It refreshes manually; no account token is stored.",15);
+        hub=new EditText(this);hub.setSingleLine(true);hub.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI);hub.setHint("Your private HTTPS /reminders URL");hub.setText(WidgetStore.configuredHub(this));
+        button("Refresh / import widget data",()->refreshHub());
+        if(WidgetStore.configuredHub(this).isEmpty()){root.addView(hub);}else{text("Private hub preconfigured. No address entry needed.",14);button("Change private hub address",()->{if(hub.getParent()==null)root.addView(hub,Math.min(4,root.getChildCount()));hub.requestFocus();});}
         button("Open private hub without refreshing",()->openHub(false));
         WidgetStore.Snapshot s=WidgetStore.read(this);
         if(s==null){text("NOT IMPORTED — no cloud data on this device yet.",18);text("Tap Refresh widget data, then Send to Android widget, choose Dispatches Rewind and confirm Import. If the share sheet fails, download the snapshot instead and use Import downloaded snapshot below.",15);}
@@ -74,7 +75,7 @@ public final class SetupActivity extends Activity {
         WidgetStore.prefs(this).edit().putString("hub",h).apply();openHub(true);
     }
     private void openHub(boolean refresh){
-        String h=WidgetStore.safeHub(WidgetStore.prefs(this).getString("hub",""));if(h==null||h.isEmpty()){fail("Set your private hub address first.");return;}
+        String h=WidgetStore.configuredHub(this);if(h==null||h.isEmpty()){fail("Set your private hub address first.");return;}
         try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(h+"?compact=1"+(refresh?"&widget=1":""))));}catch(Exception e){fail("No browser could open the private hub.");}
     }
     private void review(String raw){
