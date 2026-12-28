@@ -11,7 +11,7 @@ import { fetchWithProxy } from './fetchProxy.js';
 import { getDomainRule, normalizeDomain, STRATEGIES } from './domainRegistry.js';
 import { checkArchiveIs, checkWayback } from './archiveService.js';
 import { getTopicById } from './topicRegistry.js';
-import { getFeedsForTopic, getCustomFeedsForTopic, getFeedsByIds, isSourceEnabled, getDisabledSourceKeys } from './feedRegistry.js';
+import { getFeedsForTopic, getCustomFeedsForTopic, getFeedsByIds, isSourceEnabled, getDisabledSourceKeys, sourceDelivery, allowedGeneralArticle } from './feedRegistry.js';
 import { weaveFeeds } from './feedWeaver.js';
 import { isNotLogoOrFavicon, extractImageCandidatesFromHtml } from './imageService.js';
 import { isGoogleNewsUrl, decodeEmbeddedGoogleUrl, resolvePublisherUrl } from './publisherUrlService.js';
@@ -285,7 +285,7 @@ export async function fetchTopHeadlines(topicId = 'TOP', options = {}) {
 
   const formatArticles = async (articles) => Promise.all((keywords.length
     ? enrichArticlePreviews(articles, await previewCandidates) : articles)
-    .filter(article => !article.feedUrl || isSourceEnabled(article.feedUrl)).map(async (article) => {
+    .filter(article => (!article.feedUrl || isSourceEnabled(article.feedUrl)) && allowedGeneralArticle(article,topicId)).map(async (article) => {
     const publisher = isGoogleNewsUrl(article.originalUrl) ? await resolvePublisherUrl(article.originalUrl) : '';
     return applyStrategyToArticle({ ...article,
       ...(publisher ? { googleNewsUrl: article.googleNewsUrl || article.originalUrl,
@@ -318,16 +318,30 @@ export async function fetchTopHeadlines(topicId = 'TOP', options = {}) {
         const index = next++;
         const config = configs[index];
         try {
-          const articles = await fetchLiveFeedItems(config.url, topicId, 4500, config.domain);
+          let articles, delivery = config.primary ? 'aggregator' : sourceDelivery(config), fallbackReason = '', resolvedFeedUrl = config.url;
+          try {
+            articles = await fetchLiveFeedItems(config.url, topicId, 4500, config.domain);
+          } catch (error) {
+            if(!config.fallbackUrl || !isSourceEnabled('google_news')) throw error;
+            fallbackReason=error.message;
+            resolvedFeedUrl=config.fallbackUrl;
+            articles=await fetchLiveFeedItems(resolvedFeedUrl,topicId,4500,config.domain);
+            delivery='google-news-search';
+          }
+          // A domain-restricted search retains the actual publisher identity,
+          // even if an RSS converter only exposes Google wrapper links.
+          if(delivery==='google-news-search' && config.domain){
+            articles=articles.map(article=>({...article,source:config.name,domain:normalizeDomain(config.domain),summary:'',delivery}));
+          }
           const updatedAt = Date.now();
           saveSourceCache(config.url, articles, updatedAt);
-          settled[index] = { config, articles, updatedAt };
+          settled[index] = { config, articles, updatedAt, delivery, fallbackReason, resolvedFeedUrl };
         } catch (error) {
           const saved = getSourceCache(config.url);
           settled[index] = { config, error: error.message, ...saved };
         }
         if (settled[index].articles) settled[index].articles = settled[index].articles.map((article, itemIndex) => ({
-          ...article, feedUrl: config.url, id: `art-${topicId}-${config.id || 'primary'}-${itemIndex}-${Date.now()}`,
+          ...article, feedUrl: config.url, resolvedFeedUrl: settled[index].resolvedFeedUrl||config.url, delivery: settled[index].delivery||article.delivery||sourceDelivery(config), id: `art-${topicId}-${config.id || 'primary'}-${itemIndex}-${Date.now()}`,
         }));
       }
     }));
@@ -343,7 +357,7 @@ export async function fetchTopHeadlines(topicId = 'TOP', options = {}) {
       }
     }
     sourceStatuses = settled.map((result) => ({
-      name: result.config.name, url: result.config.url, count: result.articles?.length || 0,
+      name: result.config.name, url: result.config.url, count: result.articles?.length || 0, delivery: result.delivery || result.articles?.[0]?.delivery || (result.config.primary ? "aggregator" : sourceDelivery(result.config)), fallbackReason: result.fallbackReason || "",
       status: result.error ? (result.articles?.length ? 'saved' : 'unavailable') : 'live',
       updatedAt: result.updatedAt || 0, error: result.error || '',
     }));
@@ -357,12 +371,13 @@ export async function fetchTopHeadlines(topicId = 'TOP', options = {}) {
       throw new Error('RSS sources are unavailable right now. Please retry shortly. ' + (failed[0]?.error || ''));
     }
     const primary = available.find((result) => result.config.primary);
+    if(primary)primary.articles=primary.articles.filter(article=>allowedGeneralArticle(article,topicId));
     const groups = available.filter((result) => !result.config.primary).map((result) => ({
       feedConfig: result.config, articles: result.articles,
     }));
     let articles = weaveFeeds(primary?.articles || [], groups, {
       leadAnchorCount: isLatest ? 0 : 2, maxConsecutivePerDomain: 2,
-      cadenceInterval: 2, maxTotalArticles: 60,
+      cadenceInterval: 1, maxTotalArticles: 60,
     });
     for (const article of articles) {
       const match = knownArticles.find((saved) => isDuplicateArticle(article, saved));
@@ -431,7 +446,8 @@ export async function fetchTopHeadlines(topicId = 'TOP', options = {}) {
       }
       // Topic snapshots and news.json are alternate copies of the same feed.
       // Once a usable snapshot is found, avoid downloading it a second time.
-      break;
+      // A stale legacy copy must not hide a newer topic-specific snapshot.
+      if(updatedAt && Date.now()-updatedAt<=maxAgeMs) break;
     } catch {
       // Continue to the next snapshot when a file is missing or unreadable.
     }

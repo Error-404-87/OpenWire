@@ -45,7 +45,7 @@ jobs:
       - run: npm test
       - run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Fetch RSS on the runner, without browser CORS restrictions
-        run: python sync_news.py
+        run: python sync_news.py --skip-page-images
       - uses: actions/configure-pages@v5
         id: pages
       - name: Build the configured Pages path

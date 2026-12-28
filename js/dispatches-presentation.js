@@ -1,7 +1,7 @@
 // Fork-only presentation. This module never changes the original news engine,
 // article rules, live requests or routing. It paints public headline links
 // while upstream processors finish, and respects saved source preferences.
-import { getAllSources, isSourceEnabled, getDisabledSourceKeys } from './feedRegistry.js';
+import { getAllSources, isSourceEnabled, getDisabledSourceKeys, sourceDelivery, allowedGeneralArticle } from './feedRegistry.js';
 import { applyStrategyToArticle } from './newsService.js';
 import './dispatches-masthead-v3.js';
 
@@ -86,6 +86,12 @@ if (mastheadDate) mastheadDate.textContent = day(new Date(),true);
 const strip = document.getElementById('dispatchesSources');
 if(strip) for(const [label,name,url,domain] of sources){
   const link = el('a','dispatches-source-link');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title=name;link.dataset.publisher=name;
+  const publisherDomain=({'abcnews.com':'abcnews.go.com','bbc.com':'bbc.co.uk'})[domain]||domain;
+  const catalog=getAllSources().filter(feed=>feed.domain===publisherDomain && feed.enabled!==false);
+  const direct=catalog.some(feed=>sourceDelivery(feed)==='publisher-rss');
+  link.dataset.headlineSource=direct?'publisher-rss':catalog.length?'google-news-search':'link-only';
+  link.setAttribute('aria-description',direct?'Publisher RSS source configured':catalog.length?'Publisher headlines via Google News search':'Website link only');
+
   link.append(icon(domain),el('span','',label));strip.append(link);
 }
 const edition = document.getElementById('dispatchesEdition');
@@ -102,7 +108,7 @@ function currentTopic(){
 }
 function allowed(story){
   // Catalog entries are preferred; if preferences exclude the feed, omit it.
-  if (story.feedUrl && !isSourceEnabled(story.feedUrl)) return false;
+  if (story.feedUrl) return isSourceEnabled(story.feedUrl);
   const list=getAllSources();const hostname=new URL(story.url).hostname.replace(/^www\./,'');
   const matches=list.filter(s=>s.name?.toLowerCase()===story.source?.toLowerCase()||s.domain===hostname);
   if(matches.length)return matches.some(s=>isSourceEnabled(s));
@@ -143,7 +149,7 @@ function paint(){
   const topic=currentTopic();
   const shouldShow=shown(loading) || shown(error);
   if(!shouldShow){edition.hidden=true;document.body.classList.remove('dispatches-edition-visible');rendered='';return;}
-  let checkedAt=bundle.checkedAt;
+  let checkedAt=bundle.checkedAtByTopic?.[topic]||bundle.checkedAt;
   let available=bundle.topics?.[topic]||[];
   // The upstream engine already writes a local cache on successful fetch.
   // Read the latest local record without issuing another RSS request.
@@ -154,11 +160,11 @@ function paint(){
       checkedAt=new Date(saved.timestamp).toISOString();
     }
   } catch {}
-  const items=available.filter(s=>s&&typeof s.title==='string'&&validURL(s.url)&&allowed(s));
+  const items=available.filter(s=>s&&typeof s.title==='string'&&validURL(s.url)&&allowed(s)&&allowedGeneralArticle({originalUrl:s.url,domain:s.domain,feedUrl:s.feedUrl},topic));
   if(!items.length){edition.hidden=true;document.body.classList.remove('dispatches-edition-visible');rendered='';return;}
   const identity=topic+'|'+checkedAt+'|'+items.map(s=>s.url).join('|');
   if (rendered!==identity){
-    const head=el('div','dispatches-edition-head');head.append(el('span','dispatches-edition-label','Saved edition'),el('span','dispatches-edition-stamp',timestamp(checkedAt)));
+    const head=el('div','dispatches-edition-head');head.append(el('span','dispatches-edition-label','Saved edition'),el('span','dispatches-edition-stamp',timestamp(checkedAt)+(Date.now()-Date.parse(checkedAt)>24*3600000?' · older headlines':'') ));
     const grid=el('div','dispatches-story-grid');
     const label=bar?.querySelector('.topic-pill.active')?.textContent?.trim()||topic;
     for(const [i,s] of items.entries()){const row=card(s,i,label);if(row)grid.append(row);}

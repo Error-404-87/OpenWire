@@ -12,7 +12,8 @@ export const FEED_CATALOG = [
     "maxArticles": 10,
     "enabled": false,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "global_top",
@@ -26,7 +27,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": false,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "nyt_top",
@@ -42,7 +44,9 @@ export const FEED_CATALOG = [
     "enabled": true,
     "category": "News",
     "kind": "publisher",
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Anytimes.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "bbc_top",
@@ -56,7 +60,9 @@ export const FEED_CATALOG = [
     "maxArticles": 10,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Abbc.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "cnbc_top",
@@ -64,19 +70,20 @@ export const FEED_CATALOG = [
     "domain": "cnbc.com",
     "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
     "topics": [
-      "TOP",
-      "LATEST"
+      "BUSINESS",
+      "FINANCE"
     ],
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "fox_top",
     "name": "Fox News",
     "domain": "foxnews.com",
-    "url": "http://feeds.foxnews.com/foxnews/latest",
+    "url": "https://feeds.foxnews.com/foxnews/latest",
     "topics": [
       "TOP",
       "LATEST",
@@ -85,7 +92,11 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "http://feeds.foxnews.com/foxnews/latest"
+    ]
   },
   {
     "id": "politico_playbook",
@@ -99,7 +110,8 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "abc_top",
@@ -114,7 +126,9 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aabcnews.go.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "aljazeera_top",
@@ -129,7 +143,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "japan_times_top",
@@ -145,7 +160,8 @@ export const FEED_CATALOG = [
     "enabled": true,
     "category": "News",
     "kind": "publisher",
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "scmp_asia",
@@ -161,7 +177,8 @@ export const FEED_CATALOG = [
     "enabled": true,
     "category": "News",
     "kind": "publisher",
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cna_top",
@@ -175,7 +192,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "dw_top",
@@ -190,7 +208,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "france24_top",
@@ -205,7 +224,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "lemonde_world",
@@ -219,7 +239,8 @@ export const FEED_CATALOG = [
     "enabled": true,
     "category": "News",
     "kind": "publisher",
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "lemonde_europe",
@@ -233,7 +254,8 @@ export const FEED_CATALOG = [
     "enabled": true,
     "category": "News",
     "kind": "publisher",
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cbc_canada",
@@ -246,7 +268,8 @@ export const FEED_CATALOG = [
     "maxArticles": 10,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "global_canada",
@@ -259,7 +282,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cbc_bc",
@@ -273,7 +297,8 @@ export const FEED_CATALOG = [
     "maxArticles": 10,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "global_bc",
@@ -287,20 +312,25 @@ export const FEED_CATALOG = [
     "maxArticles": 9,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "bbc_world",
     "name": "BBC World",
     "domain": "bbc.co.uk",
-    "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
     "topics": [
       "WORLD"
     ],
     "maxArticles": 10,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "http://feeds.bbci.co.uk/news/world/rss.xml"
+    ]
   },
   {
     "id": "guardian_world",
@@ -313,7 +343,9 @@ export const FEED_CATALOG = [
     "maxArticles": 9,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Atheguardian.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "nyt_world",
@@ -327,7 +359,8 @@ export const FEED_CATALOG = [
     "enabled": true,
     "category": "News",
     "kind": "publisher",
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cnbc_world",
@@ -335,12 +368,14 @@ export const FEED_CATALOG = [
     "domain": "cnbc.com",
     "url": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
     "topics": [
-      "WORLD"
+      "BUSINESS",
+      "FINANCE"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cbc_world",
@@ -348,12 +383,13 @@ export const FEED_CATALOG = [
     "domain": "cbc.ca",
     "url": "https://www.cbc.ca/cmlink/rss-world",
     "topics": [
-      "WORLD"
+      "CANADA"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "abc_world",
@@ -366,7 +402,8 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "investing_all",
@@ -379,7 +416,8 @@ export const FEED_CATALOG = [
     "maxArticles": 9,
     "enabled": true,
     "category": "Business",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cnbc_business",
@@ -392,7 +430,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Business",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "bbc_business",
@@ -405,7 +444,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Business",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cbc_business",
@@ -418,20 +458,25 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Business",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "ars_technica",
     "name": "Ars Technica",
     "domain": "arstechnica.com",
-    "url": "http://feeds.arstechnica.com/arstechnica/index",
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
     "topics": [
       "TECHNOLOGY"
     ],
     "maxArticles": 9,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "http://feeds.arstechnica.com/arstechnica/index"
+    ]
   },
   {
     "id": "the_verge",
@@ -444,7 +489,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "gizmodo",
@@ -457,7 +503,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "hacker_news",
@@ -470,20 +517,25 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Technology",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss"
   },
   {
     "id": "slashdot",
     "name": "Slashdot",
     "domain": "slashdot.org",
-    "url": "http://rss.slashdot.org/Slashdot/slashdotMain",
+    "url": "https://rss.slashdot.org/Slashdot/slashdotMain",
     "topics": [
       "TECHNOLOGY"
     ],
     "maxArticles": 8,
     "enabled": true,
     "category": "Technology",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "http://rss.slashdot.org/Slashdot/slashdotMain"
+    ]
   },
   {
     "id": "bbc_tech",
@@ -496,7 +548,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cbc_tech",
@@ -504,12 +557,13 @@ export const FEED_CATALOG = [
     "domain": "cbc.ca",
     "url": "https://www.cbc.ca/cmlink/rss-technology",
     "topics": [
-      "TECHNOLOGY"
+      "CANADA"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "bbc_science",
@@ -522,7 +576,8 @@ export const FEED_CATALOG = [
     "maxArticles": 9,
     "enabled": true,
     "category": "Science",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "ars_science",
@@ -535,7 +590,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Science",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "bbc_entertainment",
@@ -548,7 +604,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Entertainment",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "abc_entertainment",
@@ -561,7 +618,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Entertainment",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "cbc_sports",
@@ -574,7 +632,8 @@ export const FEED_CATALOG = [
     "maxArticles": 9,
     "enabled": true,
     "category": "Sports",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "abc_sports",
@@ -587,7 +646,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Sports",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "npr_news",
@@ -603,7 +663,9 @@ export const FEED_CATALOG = [
       "US"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Anpr.org%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "pbs_news",
@@ -614,10 +676,13 @@ export const FEED_CATALOG = [
     "kind": "publisher",
     "topics": [
       "TOP",
+      "US",
       "LATEST"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Apbs.org%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "npr_politics",
@@ -630,7 +695,8 @@ export const FEED_CATALOG = [
       "POLITICS"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "pbs_politics",
@@ -643,7 +709,8 @@ export const FEED_CATALOG = [
       "POLITICS"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "guardian_politics",
@@ -656,7 +723,8 @@ export const FEED_CATALOG = [
       "POLITICS"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "nyt_politics",
@@ -670,7 +738,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "fortune_business",
@@ -685,7 +754,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "ft_news",
@@ -700,7 +770,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "wsj_markets",
@@ -714,7 +785,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "marketwatch_top",
@@ -728,7 +800,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "bloomberg_markets",
@@ -743,7 +816,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "wired_tech",
@@ -757,7 +831,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "wired_science",
@@ -771,7 +846,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "techcrunch",
@@ -785,7 +861,8 @@ export const FEED_CATALOG = [
       "BUSINESS"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "ieee_spectrum",
@@ -798,7 +875,8 @@ export const FEED_CATALOG = [
       "TECHNOLOGY"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "science_news",
@@ -812,7 +890,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "scientific_american",
@@ -826,7 +905,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "phys_org",
@@ -839,7 +919,8 @@ export const FEED_CATALOG = [
       "SCIENCE"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "nature_news",
@@ -853,7 +934,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "guardian_lifestyle",
@@ -866,7 +948,8 @@ export const FEED_CATALOG = [
       "LIFESTYLE"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "architectural_digest",
@@ -880,7 +963,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "vogue",
@@ -894,7 +978,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "variety",
@@ -908,7 +993,8 @@ export const FEED_CATALOG = [
     ],
     "maxArticles": 8,
     "enabled": true,
-    "access": "Some articles may require a subscription"
+    "access": "Some articles may require a subscription",
+    "delivery": "publisher-rss"
   },
   {
     "id": "hollywood_reporter",
@@ -921,7 +1007,8 @@ export const FEED_CATALOG = [
       "ENTERTAINMENT"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "deadline",
@@ -934,7 +1021,8 @@ export const FEED_CATALOG = [
       "ENTERTAINMENT"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "npr_culture",
@@ -947,7 +1035,8 @@ export const FEED_CATALOG = [
       "ENTERTAINMENT"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "guardian_culture",
@@ -960,7 +1049,8 @@ export const FEED_CATALOG = [
       "ENTERTAINMENT"
     ],
     "maxArticles": 8,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "cna_world",
@@ -973,13 +1063,14 @@ export const FEED_CATALOG = [
       "WORLD"
     ],
     "maxArticles": 7,
-    "enabled": true
+    "enabled": true,
+    "delivery": "publisher-rss"
   },
   {
     "id": "dispatch_addison",
     "name": "Addison Independent",
     "domain": "addisonindependent.com",
-    "url": "https://news.google.com/rss/search?q=site%3Aaddisonindependent.com+when%3A30d+-classified+-subscription&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://www.addisonindependent.com/feed/",
     "topics": [
       "ADDISON",
       "VERMONT"
@@ -987,7 +1078,12 @@ export const FEED_CATALOG = [
     "maxArticles": 10,
     "enabled": true,
     "category": "Vermont",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "https://news.google.com/rss/search?q=site%3Aaddisonindependent.com+when%3A30d+-classified+-subscription&hl=en-US&gl=US&ceid=US%3Aen"
+    ],
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aaddisonindependent.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_vtdigger",
@@ -1000,20 +1096,26 @@ export const FEED_CATALOG = [
     "maxArticles": 10,
     "enabled": true,
     "category": "Vermont",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Avtdigger.org%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_vtpublic",
     "name": "Vermont Public",
     "domain": "vermontpublic.org",
-    "url": "https://news.google.com/rss/search?q=site%3Avermontpublic.org&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://news.google.com/rss/search?q=site%3Avermontpublic.org%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
     "topics": [
       "VERMONT"
     ],
     "maxArticles": 8,
     "enabled": true,
     "category": "Vermont",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search",
+    "legacyUrls": [
+      "https://news.google.com/rss/search?q=site%3Avermontpublic.org&hl=en-US&gl=US&ceid=US%3Aen"
+    ]
   },
   {
     "id": "dispatch_sevendays",
@@ -1026,7 +1128,9 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Vermont",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Asevendaysvt.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_wcax",
@@ -1039,7 +1143,9 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Vermont",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Awcax.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_nbc5",
@@ -1052,7 +1158,9 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Vermont",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Amynbc5.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_bfp",
@@ -1065,7 +1173,8 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Vermont",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_middlebury",
@@ -1078,7 +1187,8 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Vermont",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_fangoria",
@@ -1091,7 +1201,9 @@ export const FEED_CATALOG = [
     "maxArticles": 9,
     "enabled": true,
     "category": "Horror",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Afangoria.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_ruemorgue",
@@ -1104,7 +1216,9 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Horror",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Arue-morgue.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_bloody",
@@ -1117,7 +1231,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Horror",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_dread",
@@ -1130,7 +1245,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Horror",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_shudder",
@@ -1143,7 +1259,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Horror",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_androidauthority",
@@ -1156,7 +1273,8 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "dispatch_selfhst",
@@ -1169,7 +1287,8 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "dispatch_hackaday",
@@ -1182,20 +1301,26 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Technology",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss"
   },
   {
     "id": "dispatch_androidpolice",
     "name": "Android Police",
     "domain": "androidpolice.com",
-    "url": "https://news.google.com/rss/search?q=site%3Aandroidpolice.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://www.androidpolice.com/feed/",
     "topics": [
       "TECHNOLOGY"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "Technology",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "https://news.google.com/rss/search?q=site%3Aandroidpolice.com&hl=en-US&gl=US&ceid=US%3Aen"
+    ],
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aandroidpolice.com&hl=en-US&gl=US&ceid=US%3Aen"
   },
   {
     "id": "dispatch_sammyfans",
@@ -1208,7 +1333,8 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Technology",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_xda",
@@ -1221,33 +1347,44 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Technology",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_github",
     "name": "GitHub Blog",
     "domain": "github.blog",
-    "url": "https://news.google.com/rss/search?q=site%3Agithub.blog&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://github.blog/feed/",
     "topics": [
       "TECHNOLOGY"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "Technology",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "https://news.google.com/rss/search?q=site%3Agithub.blog&hl=en-US&gl=US&ceid=US%3Aen"
+    ],
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Agithub.blog&hl=en-US&gl=US&ceid=US%3Aen"
   },
   {
     "id": "dispatch_collider",
     "name": "Collider",
     "domain": "collider.com",
-    "url": "https://news.google.com/rss/search?q=site%3Acollider.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://collider.com/feed/",
     "topics": [
       "ENTERTAINMENT"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "Entertainment",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "https://news.google.com/rss/search?q=site%3Acollider.com&hl=en-US&gl=US&ceid=US%3Aen"
+    ],
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Acollider.com&hl=en-US&gl=US&ceid=US%3Aen"
   },
   {
     "id": "dispatch_polygon",
@@ -1261,34 +1398,46 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "Entertainment",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_tvinsider",
     "name": "TV Insider",
     "domain": "tvinsider.com",
-    "url": "https://news.google.com/rss/search?q=site%3Atvinsider.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://www.tvinsider.com/feed/",
     "topics": [
       "ENTERTAINMENT"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "Entertainment",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "https://news.google.com/rss/search?q=site%3Atvinsider.com&hl=en-US&gl=US&ceid=US%3Aen"
+    ],
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Atvinsider.com&hl=en-US&gl=US&ceid=US%3Aen"
   },
   {
     "id": "dispatch_theweek",
     "name": "The Week",
     "domain": "theweek.com",
-    "url": "https://news.google.com/rss/search?q=site%3Atheweek.com&hl=en-US&gl=US&ceid=US%3Aen",
+    "url": "https://theweek.com/rss",
     "topics": [
+      "TOP",
       "US",
       "WORLD"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "publisher-rss",
+    "legacyUrls": [
+      "https://news.google.com/rss/search?q=site%3Atheweek.com&hl=en-US&gl=US&ceid=US%3Aen"
+    ],
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Atheweek.com&hl=en-US&gl=US&ceid=US%3Aen"
   },
   {
     "id": "dispatch_reuters",
@@ -1296,13 +1445,15 @@ export const FEED_CATALOG = [
     "domain": "reuters.com",
     "url": "https://news.google.com/rss/search?q=site%3Areuters.com&hl=en-US&gl=US&ceid=US%3Aen",
     "topics": [
+      "TOP",
       "US",
       "WORLD"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_ap",
@@ -1310,13 +1461,15 @@ export const FEED_CATALOG = [
     "domain": "apnews.com",
     "url": "https://news.google.com/rss/search?q=site%3Aapnews.com&hl=en-US&gl=US&ceid=US%3Aen",
     "topics": [
+      "TOP",
       "US",
       "WORLD"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_usatoday",
@@ -1324,12 +1477,14 @@ export const FEED_CATALOG = [
     "domain": "usatoday.com",
     "url": "https://news.google.com/rss/search?q=site%3Ausatoday.com&hl=en-US&gl=US&ceid=US%3Aen",
     "topics": [
+      "TOP",
       "US"
     ],
     "maxArticles": 7,
     "enabled": true,
     "category": "News",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
   },
   {
     "id": "dispatch_nbc",
@@ -1343,7 +1498,9 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Anbcnews.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_guardian_us",
@@ -1351,12 +1508,15 @@ export const FEED_CATALOG = [
     "domain": "theguardian.com",
     "url": "https://www.theguardian.com/us-news/rss",
     "topics": [
+      "TOP",
       "US"
     ],
     "maxArticles": 8,
     "enabled": true,
     "category": "News",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Atheguardian.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_mentalfloss",
@@ -1370,7 +1530,9 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "History",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Amentalfloss.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_smithsonian",
@@ -1383,7 +1545,9 @@ export const FEED_CATALOG = [
     "maxArticles": 8,
     "enabled": true,
     "category": "History",
-    "kind": "publisher"
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Asmithsonianmag.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
   },
   {
     "id": "dispatch_rumorguard",
@@ -1397,6 +1561,186 @@ export const FEED_CATALOG = [
     "maxArticles": 7,
     "enabled": true,
     "category": "History",
-    "kind": "aggregator"
+    "kind": "aggregator",
+    "delivery": "google-news-search"
+  },
+  {
+    "id": "dispatch_cbs",
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "url": "https://www.cbsnews.com/latest/rss/main",
+    "topics": [
+      "TOP",
+      "US",
+      "LATEST"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "News",
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Acbsnews.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "dispatch_propublica",
+    "name": "ProPublica",
+    "domain": "propublica.org",
+    "url": "https://www.propublica.org/feeds/propublica/main",
+    "topics": [
+      "TOP",
+      "US"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "News",
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Apropublica.org%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "dispatch_indiewire",
+    "name": "IndieWire",
+    "domain": "indiewire.com",
+    "url": "https://www.indiewire.com/feed/",
+    "topics": [
+      "ENTERTAINMENT"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Film & TV",
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aindiewire.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "dispatch_digitalbits",
+    "name": "The Digital Bits",
+    "domain": "thedigitalbits.com",
+    "url": "https://news.google.com/rss/search?q=site%3Athedigitalbits.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+    "topics": [
+      "ENTERTAINMENT"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Film & TV",
+    "kind": "publisher",
+    "delivery": "google-news-search"
+  },
+  {
+    "id": "dispatch_9to5google",
+    "name": "9to5Google",
+    "domain": "9to5google.com",
+    "url": "https://9to5google.com/feed/",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3A9to5google.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "dispatch_register",
+    "name": "The Register",
+    "domain": "theregister.com",
+    "url": "https://news.google.com/rss/search?q=site%3Atheregister.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher",
+    "delivery": "google-news-search"
+  },
+  {
+    "id": "dispatch_servethehome",
+    "name": "ServeTheHome",
+    "domain": "servethehome.com",
+    "url": "https://www.servethehome.com/feed/",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aservethehome.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "dispatch_jeffgeerling",
+    "name": "Jeff Geerling",
+    "domain": "jeffgeerling.com",
+    "url": "https://news.google.com/rss/search?q=site%3Ajeffgeerling.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher",
+    "delivery": "google-news-search"
+  },
+  {
+    "id": "dispatch_timeextension",
+    "name": "Time Extension",
+    "domain": "timeextension.com",
+    "url": "https://news.google.com/rss/search?q=site%3Atimeextension.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+    "topics": [
+      "TECHNOLOGY",
+      "ENTERTAINMENT"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher",
+    "delivery": "google-news-search"
+  },
+  {
+    "id": "dispatch_liliputing",
+    "name": "Liliputing",
+    "domain": "liliputing.com",
+    "url": "https://liliputing.com/feed/",
+    "topics": [
+      "TECHNOLOGY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Technology",
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Aliliputing.com%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "dispatch_publicdomainreview",
+    "name": "Public Domain Review",
+    "domain": "publicdomainreview.org",
+    "url": "https://publicdomainreview.org/rss.xml",
+    "topics": [
+      "HISTORY"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "History & Curiosities",
+    "kind": "publisher",
+    "delivery": "publisher-rss",
+    "fallbackUrl": "https://news.google.com/rss/search?q=site%3Apublicdomainreview.org%20when%3A30d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "dispatch_nasa",
+    "name": "NASA",
+    "domain": "nasa.gov",
+    "url": "https://news.google.com/rss/search?q=site%3Anasa.gov%20when%3A30d&hl=en-US&gl=US&ceid=US:en",
+    "topics": [
+      "SCIENCE"
+    ],
+    "maxArticles": 8,
+    "enabled": true,
+    "category": "Science",
+    "kind": "publisher",
+    "delivery": "google-news-search"
   }
 ];

@@ -217,12 +217,18 @@ export function weaveFeeds(primaryArticles = [], secondaryFeedGroups = [], optio
   // Step 3: Prepare fair-share capped secondary queues
   // Each feed gets its own queue capped at its configured quota (7-10 articles)
   const feedQueues = [];
+  const byPublisher = new Map();
   for (const group of secondaryFeedGroups) {
     const feedLimit = group.feedConfig?.maxArticles || 8;
-    const cappedItems = [];
+    let publisher = normalizeDomain(group.feedConfig?.domain) || group.feedConfig?.name;
+    publisher = ({'bbc.co.uk':'bbc.com','abcnews.go.com':'abcnews.com'})[publisher] || publisher || 'unknown';
+    if(!byPublisher.has(publisher)) byPublisher.set(publisher,{name:group.feedConfig?.name,items:[],limit:feedLimit});
+    const queue = byPublisher.get(publisher);
+    queue.limit = Math.max(queue.limit,feedLimit);
+    const cappedItems = queue.items;
 
     for (const art of group.articles || []) {
-      if (cappedItems.length >= feedLimit) break;
+      if (cappedItems.length >= queue.limit) break;
 
       // Check for duplicate against lead stories and already accepted items
       let isDupe = false;
@@ -255,10 +261,8 @@ export function weaveFeeds(primaryArticles = [], secondaryFeedGroups = [], optio
       }
     }
 
-    if (cappedItems.length > 0) {
-      feedQueues.push({ name: group.feedConfig?.name, items: cappedItems });
-    }
   }
+  feedQueues.push(...[...byPublisher.values()].filter(q=>q.items.length));
 
   // Helper: check if adding an article violates the anti-clustering constraint
   const wouldExceedDomainLimit = (candidateArt) => {

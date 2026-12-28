@@ -14,6 +14,23 @@
 import { FEED_CATALOG } from './feedCatalog.js';
 
 export const DEFAULT_FEEDS = FEED_CATALOG;
+const optionalOnlyTopics=new Set(['CANADA','BC','VANCOUVER','BUSINESS','FINANCE','SPORTS']);
+const topicDomains=new Map();
+for(const f of DEFAULT_FEEDS.filter(feed=>feed.enabled!==false)){
+  if(!topicDomains.has(f.domain))topicDomains.set(f.domain,new Set());
+  for(const t of f.topics)topicDomains.get(f.domain).add(t);
+}
+const optionalOnlyDomains=[...topicDomains].filter(([,topics])=>topics.size&&[...topics].every(t=>optionalOnlyTopics.has(t))).map(([domain])=>domain);
+optionalOnlyDomains.push('espn.com','sportsnet.ca','tsn.ca','cbssports.com','bleacherreport.com','nbcsports.com','theathletic.com');
+export function allowedGeneralArticle(article,topicId){
+  if(!['TOP','US','WORLD','LATEST','ADDISON','VERMONT','HORROR','ENTERTAINMENT','TECHNOLOGY','HISTORY','SCIENCE'].includes(String(topicId).toUpperCase()))return true;
+  // Respect explicit custom/publisher sources and unlabelled legacy snapshots.
+  if(!article?.feedUrl)return true;
+  try{const url=new URL(article.feedUrl);if(url.hostname!=='news.google.com'||isPublisherSearch(url))return true}catch{return true}
+  let domain=String(article?.domain||'').toLowerCase().replace(/^www\./,'');
+  if(!domain){try{domain=new URL(article.originalUrl||article.url).hostname.replace(/^www\./,'')}catch{}}
+  return !optionalOnlyDomains.some(d=>domain===d||domain.endsWith('.'+d));
+}
 
 export const GOOGLE_NEWS_SOURCE = {
   id: 'google_news', name: 'Google News', domain: 'news.google.com', url: 'https://news.google.com/rss',
@@ -22,13 +39,17 @@ export const GOOGLE_NEWS_SOURCE = {
 const SOURCE_PREFERENCES_KEY = 'openwire_disabled_sources_v1';
 let sessionDisabledSources = null;
 const sessionEnabledSources = new Set();
+const legacySourceUrls = new Map(DEFAULT_FEEDS.flatMap(feed => (feed.legacyUrls || []).map(url => [new URL(url).href,new URL(feed.url).href])));
+const isPublisherSearch = parsed => parsed.hostname === 'news.google.com' && /(?:^|\s)site:/i.test(parsed.searchParams.get('q') || '');
+export const sourceDelivery = source => source?.delivery || (source?.isPrimary ? 'aggregator' : typeof source?.url === 'string' && source.url.includes('news.google.com/rss/search') ? 'google-news-search' : 'publisher-rss');
+
 
 function sourceKey(source) {
   const value = typeof source === 'string' ? source : source?.isPrimary ? 'google_news' : source?.url;
   if (value === 'google_news') return value;
   try {
     const parsed = new URL(value);
-    return parsed.hostname === 'news.google.com' ? 'google_news' : parsed.href;
+    return legacySourceUrls.get(parsed.href) || (parsed.hostname === 'news.google.com' && !isPublisherSearch(parsed) ? 'google_news' : parsed.href);
   } catch { return ''; }
 }
 
@@ -42,7 +63,12 @@ export function getDisabledSourceKeys() {
 
 export function isSourceEnabled(source) {
   const key = sourceKey(source);
-  return (source?.enabled !== false || sessionEnabledSources.has(key)) && !getDisabledSourceKeys().includes(key);
+  const disabled=getDisabledSourceKeys();
+  // The global Google switch still disables Google-transport feeds, but a
+  // publisher-specific search has its own setting rather than toggling all.
+  const googleTransport=key==='google_news'||key.startsWith('https://news.google.com/');
+  return (source?.enabled !== false || sessionEnabledSources.has(key)) && !disabled.includes(key)
+    && !(googleTransport && disabled.includes('google_news'));
 }
 
 // URL keys apply to every use of a feed, even when it has several topic IDs.

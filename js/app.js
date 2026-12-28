@@ -1692,6 +1692,9 @@ function renderFeedSources(sources = []) {
       : source.status === 'saved'
         ? `Using saved headlines from ${time || 'an earlier update'}.`
         : `${source.count || 0} headline${source.count === 1 ? '' : 's'} · ${time ? `Updated ${time}` : 'Published feed'}.`;
+    const transport = source.delivery === 'google-news-search' ? 'Google News publisher search' : source.delivery === 'publisher-rss' ? 'Publisher RSS' : '';
+    if(transport) description.textContent += ' · ' + transport;
+    if(source.fallbackReason) description.textContent += ' · Direct feed unavailable; search fallback used.';
     row.appendChild(name);
     row.appendChild(description);
     if (source.error) {
@@ -2295,7 +2298,7 @@ function renderSourcesCatalog(filterText = '') {
       const result = sourceHealth.get(source.url);
       health.textContent = result ? result.status === 'checking' ? 'Checking…'
         : result.ok ? `${result.count} headlines · ${result.stale ? 'feed appears stale' : 'available'}${result.newestPubDate ? ` · newest ${new Date(result.newestPubDate).toLocaleDateString()}` : ' · dates not supplied'}` : result.error || 'Unavailable'
-        : source.isCustom ? 'Custom RSS feed' : source.isPrimary ? 'News aggregator' : `Built-in RSS feed${source.access ? ` · ${source.access}` : ''}`;
+        : source.isCustom ? 'Custom RSS feed' : source.isPrimary ? 'News aggregator' : `${source.delivery==='google-news-search'?'Google News publisher search':'Publisher RSS'}${source.fallbackUrl?' · search fallback if unavailable':''}${source.access ? ` · ${source.access}` : ''}`;
       if (result && result.status !== 'checking') health.classList.add(result.ok && !result.stale ? 'source-health-ok' : 'source-health-failed');
       info.appendChild(name);
       info.appendChild(meta);

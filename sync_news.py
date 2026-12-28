@@ -21,6 +21,7 @@ import html
 import tempfile
 import argparse
 import time
+import threading
 from datetime import datetime, timezone
 import urllib.request
 import urllib.parse
@@ -32,6 +33,33 @@ from preview_text import extract_preview, extract_feed_preview
 
 SKIP_PAGE_IMAGES = False
 metadata_cache = ArticleMetadataCache()
+_run_feed_cache = None
+_run_feed_lock = threading.Lock()
+
+
+def fetch_rss_xml(url, timeout):
+    """Reuse successful and failed public feed requests across scheduled topics."""
+    if _run_feed_cache is not None:
+        with _run_feed_lock:
+            previous = _run_feed_cache.get(url)
+        if previous is not None:
+            if isinstance(previous, Exception):
+                raise RuntimeError(str(previous))
+            return previous
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            result = response.read().decode('utf-8', errors='ignore')
+    except Exception as exc:
+        if _run_feed_cache is not None:
+            with _run_feed_lock:
+                _run_feed_cache[url] = exc
+        raise
+    if _run_feed_cache is not None:
+        with _run_feed_lock:
+            _run_feed_cache[url] = result
+    return result
+
 
 # Optional: decode Google News links if googlenewsdecoder is available
 try:
@@ -44,6 +72,11 @@ except ImportError:
 TOPICS = {
     "top": "https://news.google.com/rss",
     "latest": "https://news.google.com/rss",
+    "us": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+    "addison": "https://news.google.com/rss/search?q=%22Addison+County%22+OR+Middlebury+OR+Vergennes+OR+Bristol+Vermont&hl=en-US&gl=US&ceid=US%3Aen",
+    "vermont": "https://news.google.com/rss/search?q=Vermont&hl=en-US&gl=US&ceid=US%3Aen",
+    "horror": "https://news.google.com/rss/search?q=%22horror+movie%22+OR+%22horror+film%22+OR+Shudder+OR+Fangoria&hl=en-US&gl=US&ceid=US%3Aen",
+    "history": "https://news.google.com/rss/search?q=%22history+museum%22+OR+archaeology+OR+%22historical+discovery%22+OR+%22American+history%22&hl=en-US&gl=US&ceid=US%3Aen",
     "ai": "https://news.google.com/rss/search?q=%22Artificial+Intelligence%22+OR+OpenAI+OR+%22machine+learning%22+OR+AI+when%3A3d",
     "canada": "https://news.google.com/rss?hl=en-CA&gl=CA&ceid=CA:en",
     "bc": "https://news.google.com/rss/search?q=%22British+Columbia%22&hl=en-CA&gl=CA&ceid=CA:en",
@@ -72,6 +105,22 @@ SECONDARY_FEEDS = {
             if feed.get("enabled", True) and topic.upper() in feed.get("topics", [])]
     for topic in TOPICS
 }
+
+# Keep narrowly assigned business/finance/sport/Canada publishers out of
+# general Google result pools. Their own opt-in tabs remain available.
+GENERAL_TOPICS = {'top','us','world','latest','addison','vermont','horror','entertainment','technology','history','science'}
+OPTIONAL_ONLY_TOPICS = {'CANADA','BC','VANCOUVER','BUSINESS','FINANCE','SPORTS'}
+_topic_domains = {}
+for _feed in read_feed_catalog():
+    if _feed.get('enabled', True):
+        _topic_domains.setdefault(_feed['domain'], set()).update(_feed.get('topics', []))
+OPTIONAL_ONLY_DOMAINS = {d for d, topics in _topic_domains.items() if topics and topics <= OPTIONAL_ONLY_TOPICS}
+OPTIONAL_ONLY_DOMAINS.update({'espn.com','sportsnet.ca','tsn.ca','cbssports.com','bleacherreport.com','nbcsports.com','theathletic.com'})
+
+
+def allowed_general_article(article, topic):
+    domain = normalize_domain(article.get('domain', '') or article.get('originalUrl', ''))
+    return topic.lower() not in GENERAL_TOPICS or not any(domain == d or domain.endswith('.'+d) for d in OPTIONAL_ONLY_DOMAINS)
 
 # Proven domain strategies
 DOMAIN_RULES = {
@@ -661,10 +710,8 @@ def process_direct_feed(feed_cfg: dict, topic_name: str) -> list:
     feed_url = feed_cfg["url"]
     feed_limit = feed_cfg.get("limit", 8)
 
-    req = urllib.request.Request(feed_url, headers={"User-Agent": "Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            xml_content = resp.read().decode("utf-8", errors="ignore")
+        xml_content = fetch_rss_xml(feed_url, 8)
     except Exception as e:
         print(f"  [DIRECT FEED] Error fetching '{feed_name}': {e}")
         raise RuntimeError(f"Could not fetch this feed: {e}") from e
@@ -733,6 +780,24 @@ def process_direct_feed(feed_cfg: dict, topic_name: str) -> list:
             continue
 
         clean_title = html.unescape(raw_title.strip())
+        if urllib.parse.urlparse(feed_url).hostname == 'news.google.com':
+            source_elem = item.find('source')
+            publisher_url = source_elem.get('url', '') if source_elem is not None else ''
+            publisher_domain = normalize_domain(publisher_url)
+            expected_domain = normalize_domain(feed_cfg.get('domain', ''))
+            aliases = {'bbc.co.uk': 'bbc.com', 'abcnews.go.com': 'abcnews.com'}
+            publisher_domain = aliases.get(publisher_domain, publisher_domain)
+            expected_domain = aliases.get(expected_domain, expected_domain)
+            if publisher_domain and expected_domain and not (publisher_domain == expected_domain or publisher_domain.endswith('.' + expected_domain)):
+                continue
+            if ' - ' in clean_title:
+                clean_title = clean_title.rsplit(' - ', 1)[0]
+            art = build_article_record(topic_name, idx, clean_title, feed_name, link, pub_date,
+                                       extract_image_from_xml_item(item, link), publisher_url or ('https://' + feed_cfg['domain']))
+            art.update(id=f"art-{topic_name}-{feed_cfg.get('id', feed_cfg['domain'])}-{idx}",
+                       feedUrl=feed_cfg['url'], googleNewsUrl=link, summary='', delivery='google-news-search')
+            articles.append(art)
+            continue
         image_url = extract_image_from_xml_item(item, link)
 
         # Fallback to OG image extraction only if image is absent, limit allows, and not youtube
@@ -742,12 +807,13 @@ def process_direct_feed(feed_cfg: dict, topic_name: str) -> list:
         art_id = f"art-{topic_name}-{feed_cfg['domain'][:4]}-{idx}"
         art = build_article_record(topic_name, idx, clean_title, feed_name, link, pub_date, image_url)
         art['summary'] = extract_feed_preview(item)
+        art['delivery'] = 'publisher-rss'
         art["id"] = art_id
         art["feedUrl"] = feed_cfg["url"]
         articles.append(art)
 
     # For articles still missing an image (e.g. Al Jazeera, Politico), extract OG image concurrently
-    missing_imgs = [a for a in articles if not a.get("imageUrl") and "youtube.com" not in a.get("originalUrl", "")]
+    missing_imgs = [a for a in articles if not a.get("imageUrl") and not a.get('googleNewsUrl') and "youtube.com" not in a.get("originalUrl", "")]
     if missing_imgs and not SKIP_PAGE_IMAGES:
         with ThreadPoolExecutor(max_workers=min(len(missing_imgs), 6)) as executor:
             future_to_art = {executor.submit(extract_og_image, a["originalUrl"]): a for a in missing_imgs}
@@ -761,6 +827,26 @@ def process_direct_feed(feed_cfg: dict, topic_name: str) -> list:
 
     print(f"  [DIRECT FEED] '{feed_name}' yielded {len(articles)} articles (images: {sum(1 for a in articles if a.get('imageUrl'))}).")
     return articles
+
+def process_configured_feed(cfg, topic_name):
+    """Use a verified site-restricted public search if the publisher feed fails."""
+    delivery = cfg.get('delivery', 'publisher-rss')
+    try:
+        articles = process_direct_feed(cfg, topic_name)
+        if articles:
+            return articles, delivery, ''
+        direct_error = 'No usable publisher headlines.'
+    except Exception as exc:
+        direct_error = str(exc)
+    fallback_url = cfg.get('fallbackUrl')
+    if not fallback_url:
+        raise RuntimeError(direct_error)
+    fallback_cfg = {**cfg, 'url': fallback_url, 'delivery': 'google-news-search'}
+    articles = process_direct_feed(fallback_cfg, topic_name)
+    for article in articles:
+        article.update(feedUrl=cfg['url'], resolvedFeedUrl=fallback_url, delivery='google-news-search')
+    return articles, 'google-news-search', direct_error
+
 
 def weave_feeds(primary_articles: list, secondary_feed_groups: list, lead_anchor_count=2, max_consecutive_per_domain=2, cadence_interval=2, max_total=60) -> list:
     """
@@ -790,13 +876,20 @@ def weave_feeds(primary_articles: list, secondary_feed_groups: list, lead_anchor
 
     # Prepare secondary queues
     feed_queues = []
+    queues_by_domain = {}
     for group in secondary_feed_groups:
         feed_cfg = group["feedConfig"]
         feed_limit = feed_cfg.get("limit", 8)
-        capped_items = []
+        # Publisher-wide quota even when multiple feeds or search routes map
+        # to the same publisher. Different publishers get one queue each.
+        domain = normalize_domain(feed_cfg.get('domain', '')) or feed_cfg['name']
+        domain = {'bbc.co.uk': 'bbc.com', 'abcnews.go.com': 'abcnews.com'}.get(domain, domain)
+        queue = queues_by_domain.setdefault(domain, {'name': feed_cfg['name'], 'items': [], 'limit': feed_limit})
+        queue['limit'] = max(queue['limit'], feed_limit)
+        capped_items = queue['items']
 
         for art in group.get("articles", []):
-            if len(capped_items) >= feed_limit:
+            if len(capped_items) >= queue['limit']:
                 break
 
             # Deduplicate against result and primary pool, enriching matching stories with direct image and canonical URL
@@ -821,8 +914,7 @@ def weave_feeds(primary_articles: list, secondary_feed_groups: list, lead_anchor
                         seen_urls.add(norm_url)
                     capped_items.append(art)
 
-        if capped_items:
-            feed_queues.append({"name": feed_cfg["name"], "items": capped_items})
+    feed_queues = [q for q in queues_by_domain.values() if q["items"]]
 
     def would_exceed_domain_limit(candidate: dict) -> bool:
         if len(result) < max_consecutive_per_domain:
@@ -889,12 +981,23 @@ def process_topic(topic_name: str, primary_url: str) -> list:
     print(f"==========================================")
 
     source_statuses = []
+    # Retain per-source records from the last published snapshot on partial
+    # outage, but never mark them as fresh or bring back disabled sources.
+    previous_sources = {}
+    try:
+        if _run_feed_cache is None:
+            raise OSError('No scheduled snapshot context')
+        with open(f'data/news_{topic_name}.json', encoding='utf-8') as source:
+            previous = json.load(source)
+        for item in previous:
+            if item.get('feedUrl') and item.get('fetchedAt') and allowed_general_article(item, topic_name):
+                previous_sources.setdefault(item['feedUrl'], []).append(item)
+    except (OSError, ValueError, TypeError):
+        pass
     primary_error = ""
     # 1. Fetch Primary Google News RSS
-    req = urllib.request.Request(primary_url, headers={"User-Agent": "Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            xml_content = resp.read().decode("utf-8")
+        xml_content = fetch_rss_xml(primary_url, 10)
     except Exception as e:
         print(f"Error fetching Google News for {topic_name}: {e}")
         xml_content = ""
@@ -913,7 +1016,7 @@ def process_topic(topic_name: str, primary_url: str) -> list:
                     executor.submit(process_single_google_item, item, topic_name, idx)
                     for idx, item in enumerate(selected_items)
                 ]
-                google_articles = [article for f in futures if (article := f.result())]
+                google_articles = [article for f in futures if (article := f.result()) and allowed_general_article(article, topic_name)]
         except Exception as e:
             print(f"XML parse error for Google News in {topic_name}: {e}")
             primary_error = "The publisher returned an unreadable feed."
@@ -921,7 +1024,7 @@ def process_topic(topic_name: str, primary_url: str) -> list:
     for article in google_articles:
         article["feedUrl"] = primary_url
     updated_at = int(datetime.now(timezone.utc).timestamp() * 1000)
-    source_statuses.append({"name": "Google News", "url": primary_url,
+    source_statuses.append({"name": "Google News", "url": primary_url, "delivery": "aggregator",
                             "status": "published" if google_articles else "unavailable",
                             "count": len(google_articles), "updatedAt": updated_at if google_articles else 0,
                             "error": "" if google_articles else primary_error or "This feed returned no usable headlines."})
@@ -934,15 +1037,17 @@ def process_topic(topic_name: str, primary_url: str) -> list:
         print(f"Fetching {len(secondary_configs)} direct secondary feeds...")
         with ThreadPoolExecutor(max_workers=min(6, len(secondary_configs))) as executor:
             future_to_cfg = {
-                executor.submit(process_direct_feed, cfg, topic_name): cfg
+                executor.submit(process_configured_feed, cfg, topic_name): cfg
                 for cfg in secondary_configs
             }
             for future in future_to_cfg:
                 cfg = future_to_cfg[future]
                 feed_arts = []
                 feed_error = ""
+                delivery = cfg.get("delivery", "publisher-rss")
+                fallback_reason = ""
                 try:
-                    feed_arts = future.result()
+                    feed_arts, delivery, fallback_reason = future.result()
                     if feed_arts:
                         secondary_groups.append({"feedConfig": cfg, "articles": feed_arts})
                 except Exception as e:
@@ -950,16 +1055,45 @@ def process_topic(topic_name: str, primary_url: str) -> list:
                     feed_error = str(e)
                 source_statuses.append({"name": cfg["name"], "url": cfg["url"],
                                         "status": "published" if feed_arts else "unavailable",
+                                        "delivery": delivery, "fallbackReason": fallback_reason,
                                         "count": len(feed_arts), "updatedAt": updated_at if feed_arts else 0,
                                         "error": "" if feed_arts else feed_error or "This feed returned no usable headlines."})
 
+    # Only recover saved source records if at least one source really refreshed.
+    # On complete outage sync() leaves the entire topic snapshot untouched.
+    if not google_articles and not secondary_groups:
+        return []
+    allowed_configs = {cfg['url']: cfg for cfg in secondary_configs}
+    for status in source_statuses:
+        if status['status'] != 'unavailable':
+            continue
+        cfg = allowed_configs.get(status['url'])
+        saved = previous_sources.get(status['url'], [])
+        if cfg and not saved:
+            for legacy in cfg.get('legacyUrls', []):
+                saved.extend(previous_sources.get(legacy, []))
+        if not saved or (status['url'] != primary_url and not cfg):
+            continue
+        preserved = [{**article, 'feedUrl':status['url'], 'savedSource':True} for article in saved]
+        for article in preserved:
+            article.pop('feedStatus', None)
+        stamp = max((a.get('fetchedAt','') for a in preserved), default='')
+        try:
+            updated_at = int(datetime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()*1000)
+        except (ValueError, TypeError):
+            updated_at = 0
+        status.update(status='saved', count=len(preserved), updatedAt=updated_at)
+        if cfg:
+            secondary_groups.append({'feedConfig':cfg,'articles':preserved})
+        else:
+            google_articles = preserved
     # 3. Weave Feeds Together (Smart deduplication + fair-share + anti-clustering)
     final_articles = weave_feeds(
         google_articles,
         secondary_groups,
         lead_anchor_count=0 if topic_name == "latest" else 2,
         max_consecutive_per_domain=2,
-        cadence_interval=2,
+        cadence_interval=1,
         max_total=60
     )
 
@@ -1061,12 +1195,112 @@ def preview_article_pool(results):
     return list(by_url.values())[:600]
 
 
-def sync():
+def recover_cross_topic_sources(results):
+    """Reuse a successful same-run publisher fetch in every configured topic.
+
+    This reduces transient gaps when an endpoint succeeded in one topic but was
+    temporarily unavailable in another. Never change source URL, actual fetch
+    date or publisher attribution and never inject an unassigned source.
+    """
+    fresh = {}
+    for other, articles in results.items():
+        for a in articles:
+            if a.get('feedUrl') and a.get('fetchedAt') and not a.get('savedSource'):
+                group = fresh.setdefault(a['feedUrl'], {})
+                group.setdefault(a.get('originalUrl'), (other,a))
+    for topic, articles in results.items():
+        statuses = articles[0].get('feedStatus',{}).get('sources',[]) if articles else []
+        configs = {cfg['url']:cfg for cfg in SECONDARY_FEEDS.get(topic,[])}
+        groups = []
+        for status in statuses:
+            cfg=configs.get(status.get('url'))
+            shared=fresh.get(status.get('url'),{})
+            if not cfg or status.get('status') not in ('saved','unavailable') or not shared:
+                continue
+            records=[]
+            for other, a in shared.values():
+                if other == topic: continue
+                record={**a,'id':f"art-{topic}-shared-{cfg.get('id','feed')}-{len(records)}"}
+                record.pop('feedStatus',None)
+                records.append(record)
+            if not records: continue
+            records=records[:cfg.get('limit',8)]
+            publishedTime=max(a['fetchedAt'] for a in records)
+            updated=int(datetime.fromisoformat(publishedTime.replace('Z','+00:00')).timestamp()*1000)
+            status.update(status='published', count=len(records), updatedAt=updated, error='', delivery=records[0].get('delivery',cfg.get('delivery','publisher-rss')), sharedFromTopic=True)
+            groups.append({'feedConfig':cfg,'articles':records})
+        if groups:
+            combined=weave_feeds(articles,groups,cadence_interval=1,max_total=60)
+            if topic=='latest':
+                import email.utils
+                def stamp(a):
+                    try: return datetime.fromisoformat(a.get('pubDate','').replace('Z','+00:00')).timestamp()
+                    except (ValueError,TypeError):
+                        try: return email.utils.parsedate_to_datetime(a.get('pubDate','')).timestamp()
+                        except Exception: return 0
+                combined.sort(key=stamp,reverse=True)
+            for a in combined:a.pop('feedStatus',None)
+            combined[0]['feedStatus']={'sources':statuses}
+            results[topic]=combined
+            write_json_atomic(f'data/news_{topic}.json',combined)
+    return results
+
+
+def write_dispatches_edition():
+    """Generate the fast edition with per-topic freshness from actual snapshots."""
+    previous = {}
+    path = 'data/dispatches-edition.json'
+    try:
+        with open(path, encoding='utf-8') as source:
+            previous = json.load(source)
+    except (OSError, ValueError):
+        pass
+    topics = previous.get('topics', {})
+    checked = previous.get('checkedAtByTopic', {k: previous.get('checkedAt') for k in topics})
+    for topic in TOPICS:
+        try:
+            with open(f'data/news_{topic}.json', encoding='utf-8') as source:
+                articles = json.load(source)
+            candidates = [a for a in articles if a.get('title') and a.get('originalUrl') and a.get('fetchedAt') and allowed_general_article(a,topic)]
+            if not candidates:
+                continue
+            # Keep the actual fetchedAt of retained snapshots on failure.
+            stamp = max(a['fetchedAt'] for a in candidates)
+            if checked.get(topic.upper()) and stamp < checked[topic.upper()]:
+                continue
+            first_by_domain = {}
+            for article in candidates:
+                first_by_domain.setdefault(article.get('domain') or article.get('source',''), article)
+            selected = list(first_by_domain.values())
+            if len(selected) < 12:
+                selected.extend(a for a in candidates if a not in selected)
+            topics[topic.upper()] = [{'title': a['title'], 'url': a['originalUrl'], 'source': a.get('source', a.get('domain', 'News')),
+                                     'domain': a.get('domain', ''), 'date': a.get('pubDate', ''), 'image': a.get('imageUrl', ''), 'feedUrl': a.get('feedUrl', '')}
+                                    for a in selected[:12]]
+            checked[topic.upper()] = stamp
+        except (OSError, ValueError, TypeError):
+            continue
+    if topics:
+        write_json_atomic(path, {'checkedAt': max((v for v in checked.values() if v), default=''), 'checkedAtByTopic': checked, 'topics': topics})
+
+
+def sync(selected_topics=None):
+    global _run_feed_cache
+    _run_feed_cache = {}
+    try:
+        return _sync(selected_topics)
+    finally:
+        _run_feed_cache = None
+
+
+def _sync(selected_topics=None):
     """Refresh snapshots, preserving previous files when a topic fails."""
     os.makedirs("data", exist_ok=True)
     all_results = {}
     failed_topics = []
     for topic_name, primary_url in TOPICS.items():
+        if selected_topics and topic_name not in selected_topics:
+            continue
         try:
             articles = process_topic(topic_name, primary_url)
         except Exception as error:
@@ -1077,13 +1311,23 @@ def sync():
             continue
         fetched_at = datetime.now(timezone.utc).isoformat()
         for article in articles:
-            article["fetchedAt"] = fetched_at
+            if not article.get("savedSource"):
+                article["fetchedAt"] = fetched_at
         topic_file = os.path.join("data", f"news_{topic_name}.json")
         write_json_atomic(topic_file, articles)
         print(f"Saved {len(articles)} articles to {topic_file}")
         all_results[topic_name] = articles
     if all_results:
-        pool = preview_article_pool(all_results)
+        recover_cross_topic_sources(all_results)
+        write_dispatches_edition()
+        pool_results = dict(all_results)
+        for topic in TOPICS:
+            if topic in pool_results: continue
+            try:
+                with open(f'data/news_{topic}.json',encoding='utf-8') as source:
+                    pool_results[topic]=json.load(source)
+            except (OSError,ValueError): pass
+        pool = preview_article_pool(pool_results)
         write_json_atomic('data/preview_articles.json', pool)
     if "top" in all_results:
         write_json_atomic("news.json", all_results["top"])
@@ -1093,7 +1337,16 @@ def sync():
         print(f"Preview cache could not be saved: {error}")
     if not all_results:
         raise RuntimeError("No topics refreshed; preserving existing snapshots.")
-    write_json_atomic('data/publisher_urls.json', published_publisher_urls())
+    published = published_publisher_urls()
+    try:
+        with open('data/publisher_urls.json', encoding='utf-8') as source:
+            prior = json.load(source)
+        prior = {k:v for k,v in prior.items() if isinstance(k,str) and isinstance(v,str) and urllib.parse.urlparse(v).scheme in ('http','https')}
+        prior.update(published)
+        published = prior
+    except (OSError,ValueError,TypeError,AttributeError):
+        pass
+    write_json_atomic('data/publisher_urls.json', published)
     if failed_topics:
         print("Kept previous snapshots for: " + ", ".join(failed_topics))
     print(f"Refreshed {len(all_results)} of {len(TOPICS)} topics.")
@@ -1102,5 +1355,7 @@ def sync():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Refresh OpenWire news snapshots.")
     parser.add_argument('--skip-page-images', action='store_true', help='Use feed images without crawling article pages.')
-    SKIP_PAGE_IMAGES = parser.parse_args().skip_page_images
-    sync()
+    parser.add_argument('--topics', nargs='+', choices=list(TOPICS), help='Refresh only selected topics; other snapshots are retained.')
+    args=parser.parse_args()
+    SKIP_PAGE_IMAGES = args.skip_page_images
+    sync(args.topics)
