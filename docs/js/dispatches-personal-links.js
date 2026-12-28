@@ -1,7 +1,7 @@
 // Optional, device-local shortcuts. No default destinations, remote storage,
 // telemetry, or inclusion in the news reader settings export.
 export const personalLinksKey = 'dispatches_personal_links_v1';
-const labels = { dashboard: 'Daily Dashboard', calendar: 'Fun Calendar' };
+const labels = { dashboard: 'Daily Dashboard', calendar: 'Fun Calendar', reminders: 'Reminders' };
 const keys = Object.keys(labels);
 export function normalizePersonalUrl(raw) {
   if (typeof raw !== 'string' || !raw.trim()) return '';
@@ -15,6 +15,7 @@ export function validatePersonalLinks(value) {
   const links = {};
   for (const key of keys) {
     const url = normalizePersonalUrl(value?.[key] ?? '');
+    if (key === 'reminders' && url && !url.startsWith('https:')) return { error: 'Reminders: enter a full HTTPS URL.' };
     if (url === null) return { error: labels[key] + ': enter a full http or https URL.' };
     links[key] = url;
   }
@@ -30,8 +31,18 @@ export function parsePersonalSetup(hash) {
   try {
     const raw = JSON.parse(decodeURIComponent(hash.slice(prefix.length)));
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { error: 'Invalid setup link.' };
-    return validatePersonalLinks(raw);
+    const checked = validatePersonalLinks(raw);
+    if (checked.error) return checked;
+    return { links: Object.fromEntries(keys.filter(key => Object.hasOwn(raw, key)).map(key => [key, checked.links[key]])) };
   } catch { return { error: 'Invalid setup link.' }; }
+}
+
+export function reminderAddUrl(raw) {
+  const base = normalizePersonalUrl(raw);
+  if (!base || !base.startsWith('https:')) return null;
+  const u = new URL(base);
+  u.searchParams.set('add', '1');
+  return u.href;
 }
 
 export function installPersonalLinks(doc = document, win = window) {
@@ -44,6 +55,8 @@ export function installPersonalLinks(doc = document, win = window) {
   const icons = {
     dashboard: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 10v11"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+    reminders: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
+    add: '<path d="M12 5v14M5 12h14"/>',
     edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
   };
   const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+icons[key]+'</svg>';
@@ -57,8 +70,8 @@ export function installPersonalLinks(doc = document, win = window) {
   dialog.className = 'dispatches-order-dialog dispatches-personal-dialog';
   dialog.setAttribute('aria-labelledby', 'dispatchesPersonalTitle');
   dialog.innerHTML = '<div class="dispatches-dialog-title"><h2 id="dispatchesPersonalTitle">Personal shortcuts</h2><button type="button" data-action="cancel" aria-label="Close shortcuts">×</button></div>' +
-    '<p>Saved only in this browser. Enter your own links; leave either blank to hide it. The linked sites keep their own access permissions.</p>' +
-    '<form novalidate><label>Daily Dashboard<input name="dashboard" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></label><label>Fun Calendar<input name="calendar" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></label>' +
+    '<p>Saved only in this browser. Enter your own links; leave a link blank to hide it. The linked sites keep their own access permissions.</p>' +
+    '<form novalidate><label>Daily Dashboard<input name="dashboard" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></label><label>Fun Calendar<input name="calendar" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></label><label>Reminders (private hub)<input name="reminders" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></label>' +
     '<p role="status" aria-live="polite"></p><div class="dispatches-order-actions"><button type="button" data-action="clear">Clear links</button><button type="submit" data-action="save">Save shortcuts</button></div></form>';
   doc.body.append(dialog);
   const form = dialog.querySelector('form');
@@ -72,13 +85,35 @@ export function installPersonalLinks(doc = document, win = window) {
   function render() {
     group.replaceChildren();
     for (const key of keys) {
-      if (!saved[key]) continue;
+      if (!saved[key] || key === 'reminders') continue;
       const a = doc.createElement('a');
       a.className = 'menu-item-btn dispatches-personal-link';
       a.href = saved[key]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer';
       a.innerHTML = icon(key) + '<span>' + labels[key] + '</span>';
       group.append(a);
     }
+    const section = doc.createElement('div');
+    section.className = 'dispatches-reminder-links';
+    const title = doc.createElement('div');
+    title.className = 'dispatches-reminder-heading';
+    title.textContent = 'Reminders';
+    section.append(title);
+    if (saved.reminders) {
+      for (const [label, href, symbol] of [['Open Reminders', saved.reminders, 'reminders'], ['Add note', reminderAddUrl(saved.reminders), 'add']]) {
+        const a = doc.createElement('a');
+        a.className = 'menu-item-btn dispatches-personal-link';
+        a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer';
+        a.innerHTML = icon(symbol);
+        const text = doc.createElement('span'); text.textContent = label; a.append(text);
+        section.append(a);
+      }
+    } else {
+      const setup = doc.createElement('button');
+      setup.type = 'button'; setup.className = 'menu-item-btn'; setup.innerHTML = icon('reminders') + '<span>Set Up Reminders</span>';
+      setup.addEventListener('click', () => open());
+      section.append(setup);
+    }
+    group.append(section);
     const button = doc.createElement('button');
     button.type = 'button'; button.className = 'menu-item-btn'; button.setAttribute('aria-haspopup', 'dialog');
     button.innerHTML = icon('edit') + '<span>' + (keys.some(key=>saved[key]) ? 'Edit Personal Shortcuts' : 'Set Up Personal Shortcuts') + '</span>';
@@ -110,7 +145,7 @@ export function installPersonalLinks(doc = document, win = window) {
     const setup = parsePersonalSetup(win.location.hash);
     if (!setup) return;
     win.history.replaceState(null, '', win.location.pathname + win.location.search);
-    open(setup.links || saved, setup.error || 'Review these links, then Save shortcuts.');
+    open({...saved,...setup.links}, setup.error || 'Review these links, then Save shortcuts.');
   }
   render();
   consumeSetup();

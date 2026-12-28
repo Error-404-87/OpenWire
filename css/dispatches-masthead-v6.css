@@ -125,3 +125,5 @@
 .dispatches-personal-dialog input{box-sizing:border-box;min-width:0;width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #52657a;border-radius:8px;background:#0a111c;color:#f5f0e7}
 .dispatches-personal-dialog input:focus-visible{outline:2px solid #f3cb8d}
 .dispatches-personal-dialog [role=status]{min-height:1.2em}
+
+.dispatches-reminder-links{display:flex;flex-direction:column;gap:3px;border-top:1px solid #47515d;padding-top:6px}.dispatches-reminder-heading{padding:3px 12px;color:#f3cb8d;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
